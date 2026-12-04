@@ -1,1538 +1,2090 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saha Günlüğü & Bitki Koruma Gözlemleri | Ziraat Teknikeri Portfolyosu</title>
-  <meta name="description" content="Saha gözlemleri, sera ve arazi zararlı/hastalık teşhis notları ve mesleki yetkinlik belgeleri." />
-
-  <style>
-    /* ==========================================================================
-       1. RENK PALETİ VE TEMEL DEĞİŞKENLER (TARIM & SAHA TEMASI)
-       ========================================================================== */
-    :root {
-      --bg-page: #f6f7f2;          /* Açık doğal zemin */
-      --bg-card: #ffffff;          /* Kart yüzeyi */
-      --bg-subtle: #eef1e6;        /* İkincil vurgu yüzeyi */
-      --primary-dark: #1f3a29;     /* Derin yaprak yeşili */
-      --primary-main: #2f593f;     /* Ana saha yeşili */
-      --primary-light: #e3ece5;    /* Yumuşak yeşil rozet zemini */
-      --earth-accent: #8c6239;     /* Toprak / ahşap tonu */
-      --earth-light: #f4ede6;      /* Açık toprak zemini */
-      --olive-muted: #5a6650;      /* Zeytin gri-yeşil */
-      --text-main: #1e241f;        /* Yüksek kontrastlı koyu metin */
-      --text-muted: #556057;       /* İkincil açıklama metni */
-      --border-color: #d7dfd3;     /* İnce çerçeve rengi */
-
-      /* Kategori Renkleri */
-      --cat-pest-bg: #fdf0ec;
-      --cat-pest-text: #9e331b;
-      --cat-disease-bg: #f3effa;
-      --cat-disease-text: #563487;
-      --cat-physio-bg: #fef7e6;
-      --cat-physio-text: #8a5a00;
-
-      --radius-sm: 6px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 2px 8px rgba(31, 58, 41, 0.06);
-      --shadow-md: 0 8px 24px rgba(31, 58, 41, 0.10);
-      --transition: 0.2s ease;
-    }
-
-    /* ==========================================================================
-       2. GENEL SIFIRLAMA VE TİPOGRAFİ
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: var(--primary-main);
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* ==========================================================================
-       3. ÜST GEZİNTİ ÇUBUĞU (NAVBAR)
-       ========================================================================== */
-    .topbar {
-      background-color: var(--primary-dark);
-      color: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 60px;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding: 0.5rem 0;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.2px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: #96c78c;
-      display: inline-block;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.25rem;
-      list-style: none;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      color: #e4ede6;
-      font-weight: 500;
-      transition: color var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* ==========================================================================
-       4. ÜST BİLGİ / PROFİL VE MESLEKİ KİMLİK (HERO)
-       ========================================================================== */
-    .hero {
-      background: linear-gradient(180deg, #e8efe5 0%, var(--bg-page) 100%);
-      border-bottom: 1px solid var(--border-color);
-      padding: 2.75rem 0 2.5rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .role-kicker {
-      display: inline-block;
-      background-color: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 0.82rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid #c3d6c7;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      line-height: 1.2;
-      color: var(--primary-dark);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.25rem;
-      font-size: 0.92rem;
-      color: var(--olive-muted);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .hero-bio {
-      color: var(--text-main);
-      font-size: 1rem;
-      max-width: 64ch;
-      margin-bottom: 1.35rem;
-    }
-
-    /* Öne Çıkan Yetkinlik Rozetleri */
-    .badge-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .skill-badge {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--primary-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.2rem;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all var(--transition);
-    }
-
-    .btn-primary {
-      background-color: var(--primary-main);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background-color: var(--bg-card);
-      color: var(--primary-dark);
-      border-color: var(--border-color);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary-main);
-      background-color: var(--primary-light);
-    }
-
-    /* Profil / Saha Görseli Yer Tutucu Çerçevesi */
-    .hero-media-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 0.9rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .photo-placeholder {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: var(--bg-subtle);
-      border: 1.5px dashed #aebca8;
-      border-radius: var(--radius-md);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1.25rem;
-      color: var(--olive-muted);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .photo-placeholder img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: calc(var(--radius-md) - 2px);
-    }
-
-    .placeholder-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.25rem;
-    }
-
-    .placeholder-hint {
-      font-size: 0.8rem;
-      line-height: 1.4;
-    }
-
-    .hero-caption {
-      margin-top: 0.65rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    /* ==========================================================================
-       5. BÖLÜM BAŞLIKLARI VE ORTAK YAPI
-       ========================================================================== */
-    section {
-      padding: 3rem 0;
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 1rem;
-    }
-
-    .section-header h2 {
-      font-size: 1.55rem;
-      color: var(--primary-dark);
-      line-height: 1.25;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: 0.25rem;
-    }
-
-    /* ==========================================================================
-       6. FİLTRE VE ARAMA ÇUBUĞU (SAHA TEŞHİS YAZILARI)
-       ========================================================================== */
-    .filter-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .filter-btn {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary-main);
-    }
-
-    .filter-btn.active {
-      background-color: var(--primary-dark);
-      color: #ffffff;
-      border-color: var(--primary-dark);
-    }
-
-    .search-box {
-      flex: 1 1 240px;
-      max-width: 320px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.5rem 0.85rem;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-card);
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .search-box input:focus {
-      outline: 2px solid var(--primary-main);
-      border-color: transparent;
-    }
-
-    /* ==========================================================================
-       7. SAHA TEŞHİS KARTLARI (GRID)
-       ========================================================================== */
-    .records-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .record-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform var(--transition), box-shadow var(--transition);
-    }
-
-    .record-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .record-card.hidden {
-      display: none;
-    }
-
-    .card-media {
-      padding: 0.85rem 0.85rem 0;
-    }
-
-    .card-media .photo-placeholder {
-      aspect-ratio: 16 / 10;
-    }
-
-    .card-body {
-      padding: 1.15rem 1.25rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-top-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .cat-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.22rem 0.6rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .cat-zararli {
-      background-color: var(--cat-pest-bg);
-      color: var(--cat-pest-text);
-    }
-
-    .cat-hastalik {
-      background-color: var(--cat-disease-bg);
-      color: var(--cat-disease-text);
-    }
-
-    .cat-fizyolojik {
-      background-color: var(--cat-physio-bg);
-      color: var(--cat-physio-text);
-    }
-
-    .record-date {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .record-title {
-      font-size: 1.15rem;
-      line-height: 1.35;
-      color: var(--primary-dark);
-      margin-bottom: 0.4rem;
-    }
-
-    .record-location {
-      font-size: 0.85rem;
-      color: var(--earth-accent);
-      font-weight: 600;
-      margin-bottom: 0.9rem;
-    }
-
-    /* Yapılandırılmış Teşhis Alanları */
-    .diag-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      background-color: var(--bg-page);
-      border: 1px solid #e4eae0;
-      border-radius: var(--radius-sm);
-      padding: 0.85rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.88rem;
-    }
-
-    .diag-row strong {
-      color: var(--primary-dark);
-      display: block;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.25px;
-      margin-bottom: 0.1rem;
-    }
-
-    .record-summary {
-      font-size: 0.92rem;
-      color: var(--text-main);
-      margin-bottom: 1.1rem;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.85rem;
-      border-top: 1px solid #edf1ea;
-    }
-
-    .read-more-btn {
-      background: none;
-      border: none;
-      color: var(--primary-main);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      padding: 0.25rem 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .read-more-btn:hover {
-      color: var(--primary-dark);
-      text-decoration: underline;
-    }
-
-    .no-results {
-      display: none;
-      text-align: center;
-      padding: 2.5rem 1rem;
-      background-color: var(--bg-card);
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-md);
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       8. DETAY OKUMA MODALI (AÇILIR PENCERE)
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(20, 34, 25, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-dialog {
-      background-color: var(--bg-card);
-      border-radius: var(--radius-lg);
-      max-width: 720px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
-      border: 1px solid var(--border-color);
-    }
-
-    .modal-header {
-      position: sticky;
-      top: 0;
-      background-color: var(--bg-card);
-      padding: 1.1rem 1.5rem;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .modal-close {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .modal-close:hover {
-      background-color: var(--primary-dark);
-      color: #ffffff;
-    }
-
-    .modal-body {
-      padding: 1.5rem;
-    }
-
-    .modal-body h3 {
-      font-size: 1.45rem;
-      color: var(--primary-dark);
-      margin: 0.5rem 0 0.35rem;
-    }
-
-    .modal-full-text p {
-      margin-bottom: 1rem;
-      font-size: 0.98rem;
-      line-height: 1.75;
-    }
-
-    /* ==========================================================================
-       9. SERTİFİKALAR VE EĞİTİMLER BÖLÜMÜ
-       ========================================================================== */
-    .cert-section {
-      background-color: #eef2e9;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .cert-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-left: 4px solid var(--primary-main);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .cert-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .cert-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.35;
-    }
-
-    .cert-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      background-color: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      white-space: nowrap;
-    }
-
-    .cert-issuer {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--earth-accent);
-    }
-
-    .cert-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      flex: 1;
-    }
-
-    .cert-preview-box {
-      background-color: var(--bg-page);
-      border: 1px dashed #b9c5b4;
-      border-radius: var(--radius-sm);
-      padding: 0.65rem 0.85rem;
-      font-size: 0.8rem;
-      color: var(--olive-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .cert-preview-box a {
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    /* ==========================================================================
-       10. SAHA NOTU PAYLAŞIMI VE İLETİŞİM FORMU
-       ========================================================================== */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .contact-info-box {
-      background-color: var(--primary-dark);
-      color: #f1f6f2;
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-    }
-
-    .contact-info-box h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
-      color: #ffffff;
-    }
-
-    .contact-info-box p {
-      font-size: 0.93rem;
-      color: #d6e4d9;
-      margin-bottom: 1.25rem;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.9rem;
-    }
-
-    .info-list li strong {
-      color: #a3d19a;
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-
-    .contact-form {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      margin-bottom: 0.35rem;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 0.6rem 0.8rem;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.92rem;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: 2px solid var(--primary-main);
-      background-color: #ffffff;
-      border-color: transparent;
-    }
-
-    .form-feedback {
-      margin-top: 0.85rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--primary-main);
-      display: none;
-    }
-
-    /* ==========================================================================
-       11. ALT BİLGİ (FOOTER)
-       ========================================================================== */
-    footer {
-      background-color: var(--primary-dark);
-      color: #c5d4c8;
-      padding: 1.75rem 0;
-      font-size: 0.86rem;
-      text-align: center;
-    }
-
-    /* ==========================================================================
-       12. RESPONSIVE DÜZENLEMELER
-       ========================================================================== */
-    @media (max-width: 860px) {
-      .hero-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-
-      .records-grid,
-      .cert-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ==========================================================================
-       13. YAZDIRMA STİLİ (@media print)
-       ========================================================================== */
-    @media print {
-      body {
-        background: #ffffff;
-        color: #000000;
-        font-size: 11pt;
-      }
-
-      .topbar,
-      .filter-toolbar,
-      .hero-actions,
-      .read-more-btn,
-      #iletisim,
-      .modal-backdrop {
-        display: none !important;
-      }
-
-      .hero,
-      .cert-section {
-        background: #ffffff !important;
-        border: none;
-        padding: 0.5rem 0;
-      }
-
-      .record-card,
-      .cert-card {
-        break-inside: avoid;
-        box-shadow: none;
-        border: 1px solid #999999;
-        margin-bottom: 1rem;
-      }
-
-      .records-grid,
-      .cert-grid {
-        display: block;
-      }
-
-      /* Yazdırma sırasında gizli detay metinlerini görünür yap */
-      .full-article-content {
-        display: block !important;
-        margin-top: 0.75rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid #cccccc;
-        font-size: 10pt;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hücre Savaşı | Agar.io Türkçe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           TEMEL STİLLER VE DEĞİŞKENLER
+           ===================================================================== */
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --secondary: #3b82f6;
+            --danger: #ef4444;
+            --dark-bg: #0f172a;
+            --panel-light: rgba(255, 255, 255, 0.94);
+            --panel-dark: rgba(15, 23, 42, 0.92);
+            --border-radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #f8fafc;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* =====================================================================
+           OYUN İÇİ HUD (LİDERLİK TABLOSU, KÜTLE, MİNİ HARİTA, BUTONLAR)
+           ===================================================================== */
+        .hud-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Sağ Üst: Canlı Liderlik Tablosu */
+        .leaderboard-panel {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 220px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .leaderboard-header {
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fbbf24;
+        }
+
+        .leaderboard-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.82rem;
+        }
+
+        .leaderboard-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 6px;
+            border-radius: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .leaderboard-list li.is-player {
+            background: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            font-weight: 800;
+        }
+
+        .lb-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 145px;
+        }
+
+        /* Sol Alt: Anlık Kütle ve Skor */
+        .stats-panel {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stat-val {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #34d399;
+        }
+
+        /* Sağ Alt: Mini Harita */
+        .minimap-container {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 160px;
+            height: 160px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(6px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        #minimapCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Üst Sol: Hızlı Araç Butonları (Ses, Menü) */
+        .top-controls {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            display: flex;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .icon-btn {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(30, 41, 59, 0.92);
+            transform: translateY(-1px);
+        }
+
+        /* Alt Orta: Ekranda Bölünme & Kütle Atma Butonları (Mobil + Masaüstü Hızlı Erişim) */
+        .action-buttons {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+            pointer-events: auto;
+        }
+
+        .action-btn {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 99px;
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.12s ease, background 0.2s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.93);
+        }
+
+        .action-btn.split-btn {
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+
+        .action-btn.eject-btn {
+            border-color: rgba(16, 185, 129, 0.6);
+        }
+
+        .key-badge {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           GİRİŞ VE OYUN SONU MODALLARI
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 30;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-backdrop.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            color: #0f172a;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-height: 94vh;
+            overflow-y: auto;
+        }
+
+        .game-logo {
+            text-align: center;
+        }
+
+        .game-logo h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .game-logo p {
+            font-size: 0.88rem;
+            color: #64748b;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #334155;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .text-input:focus {
+            border-color: #10b981;
+        }
+
+        /* Desen (Skin) Seçici Grid */
+        .skin-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .skin-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 4px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            background: #f8fafc;
+        }
+
+        .skin-option:hover {
+            border-color: #94a3b8;
+            transform: translateY(-2px);
+        }
+
+        .skin-option.selected {
+            border-color: #10b981;
+            background: #ecfdf5;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .skin-preview {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .skin-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #334155;
+            text-align: center;
+        }
+
+        /* Tema Seçici */
+        .theme-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s;
+        }
+
+        .theme-btn.selected {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* Başlat Butonu */
+        .play-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(16, 185, 129, 0.65);
+        }
+
+        .play-btn:active {
+            transform: translateY(0);
+        }
+
+        .controls-guide {
+            background: #f1f5f9;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .controls-guide strong {
+            color: #0f172a;
+        }
+
+        /* Oyun Sonu İstatistik Kutuları */
+        .gameover-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .go-stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .go-stat-box .val {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .go-stat-box .lbl {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 640px) {
+            .leaderboard-panel {
+                width: 165px;
+                padding: 8px 10px;
+                top: 10px;
+                right: 10px;
+            }
+            .leaderboard-header {
+                font-size: 0.8rem;
+            }
+            .leaderboard-list {
+                font-size: 0.72rem;
+            }
+            .minimap-container {
+                width: 110px;
+                height: 110px;
+                bottom: 72px;
+                right: 10px;
+            }
+            .stats-panel {
+                bottom: 72px;
+                left: 10px;
+                padding: 8px 12px;
+            }
+            .stat-val {
+                font-size: 1rem;
+            }
+            .action-buttons {
+                bottom: 14px;
+                width: 94%;
+                justify-content: center;
+            }
+            .action-btn {
+                padding: 11px 16px;
+                font-size: 0.82rem;
+                flex: 1;
+                justify-content: center;
+            }
+            .skin-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            .modal-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       ÜST GEZİNTİ MENÜSÜ
-       ======================================================================== -->
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="#ust" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Saha Gözlem &amp; Teşhis Günlüğü</span>
-      </a>
-      <nav aria-label="Ana menü">
-        <ul class="nav-links">
-          <li><a href="#teshisler">Saha Teşhisleri</a></li>
-          <li><a href="#sertifikalar">Sertifikalar</a></li>
-          <li><a href="#iletisim">Saha Notu / İletişim</a></li>
-        </ul>
-      </nav>
+    <!-- Ana Oyun Alanı -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Oyun İçi HUD Katmanı -->
+    <div class="hud-layer" id="hudLayer" style="display: none;">
+        <!-- Sol Üst Kontroller -->
+        <div class="top-controls">
+            <button class="icon-btn" id="soundBtn" title="Sesi Aç/Kapat">
+                <span id="soundIcon">🔊</span>
+                <span id="soundText">Ses Açık</span>
+            </button>
+            <button class="icon-btn" id="menuBtn" title="Ana Menüye Dön">
+                <span>🏠 Menü</span>
+            </button>
+        </div>
+
+        <!-- Sağ Üst Liderlik Tablosu -->
+        <div class="leaderboard-panel">
+            <div class="leaderboard-header">🏆 LİDERLİK TABLOSU</div>
+            <ol class="leaderboard-list" id="leaderboardList"></ol>
+        </div>
+
+        <!-- Sol Alt Anlık Kütle ve Parça Sayısı -->
+        <div class="stats-panel">
+            <div class="stat-row">
+                <span class="stat-label">Kütle:</span>
+                <span class="stat-val" id="massDisplay">35</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-label">Hücre:</span>
+                <span class="stat-val" id="cellsDisplay" style="font-size: 0.95rem; color: #60a5fa;">1 / 16</span>
+            </div>
+        </div>
+
+        <!-- Alt Orta Hızlı Aksiyon Butonları -->
+        <div class="action-buttons">
+            <button class="action-btn split-btn" id="splitBtn">
+                <span>⚡ Bölün</span>
+                <span class="key-badge">SPACE</span>
+            </button>
+            <button class="action-btn eject-btn" id="ejectBtn">
+                <span>🟢 Kütle At</span>
+                <span class="key-badge">W</span>
+            </button>
+        </div>
+
+        <!-- Sağ Alt Mini Harita -->
+        <div class="minimap-container">
+            <canvas id="minimapCanvas" width="160" height="160"></canvas>
+        </div>
     </div>
-  </header>
 
-  <main id="ust">
-    <!-- ======================================================================
-         1. BÖLÜM: ÜST BİLGİ (PROFİL VE MESLEKİ KİMLİK)
-         ====================================================================== -->
-    <section class="hero" aria-labelledby="profile-heading">
-      <div class="container hero-grid">
-        <div>
-          <!-- Unvan / Uzmanlık Etiketi -->
-          <span class="role-kicker">Ziraat Teknikeri • Bitki Koruma &amp; Saha Gözlemi</span>
-
-          <!-- Ad Soyad -->
-          <h1 id="profile-heading">Muhammed Ali SİRİLİ</h1>
-
-          <!-- Faaliyet Bölgesi ve Odak -->
-          <div class="hero-meta">
-            <span>📍 Faaliyet Bölgesi: Kumluca / Antalya ve Çevresi</span>
-            <span>🌱 Uzmanlık: Örtüaltı Sebze Yetiştiriciliği &amp; Zararlı/Hastalık Teşhisi</span>
-          </div>
-
-          <!-- Kısa Mesleki Tanıtım -->
-          <p class="hero-bio">
-            Sera ve açık alan üretim parsellerinde zararlı popülasyon takibi, fungal/bakteriyel hastalıkların
-            erken dönem belirti okuması, faydalı böceklerle uyumlu entegre mücadele (IPM) ve bitki besleme
-            dengesizlikleri üzerine saha gözlemlerimi ve teknik teşhis notlarımı bu sayfada derliyorum.
-          </p>
-
-          <!-- Öne Çıkan Sertifika ve Yetkinlik Rozetleri -->
-          <div class="badge-list" aria-label="Öne çıkan yetkinlikler">
-            <span class="skill-badge">Bitki Koruma Ön Lisans</span>
-            <span class="skill-badge">Sera Zararlı &amp; Hastalık Teşhisi</span>
-            <span class="skill-badge">Biyolojik Mücadele &amp; IPM</span>
-            <span class="skill-badge">Foliar &amp; Damla Gübreleme Takibi</span>
-          </div>
-
-          <!-- Hızlı Geçiş Butonları -->
-          <div class="hero-actions">
-            <a href="#teshisler" class="btn btn-primary">Saha Teşhis Yazılarını İncele</a>
-            <a href="#sertifikalar" class="btn btn-outline">Sertifikalar &amp; Eğitimler ↓</a>
-          </div>
-        </div>
-
-        <!-- Profil veya Saha Notu Görseli Yer Tutucusu -->
-        <aside class="hero-media-card" aria-label="Profil veya saha fotoğrafı alanı">
-          <div class="photo-placeholder">
-            <!-- Görsel eklemek için aşağıdaki yorumu açıp src yolunu girin, placeholder metnini silin:
-            <img src="gorseller/profil-saha.jpg" alt="Sera saha kontrolü sırasında çekilmiş fotoğraf" />
-            -->
-            <span class="placeholder-title">[Profil veya Saha Kontrol Görseli]</span>
-            <span class="placeholder-hint">
-              Önerilen boyut: 800×600 px (4:3)<br />
-              Sera içi inceleme, lup gözlemi veya portre fotoğrafınızı buraya ekleyebilirsiniz.
-            </span>
-          </div>
-          <div class="hero-caption">
-            <span>Saha Kayıt Arşivi</span>
-            <span>Güncelleme: 2026</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         2. BÖLÜM: AÇIKLAMALI SAHA TEŞHİS VE ZARARLI / HASTALIK YAZILARI
-         ====================================================================== -->
-    <section id="teshisler" aria-labelledby="diagnoses-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 id="diagnoses-heading">Saha Teşhisleri ve Gözlem Yazıları</h2>
-            <p>Arazi ve sera kontrollerinde kaydedilen belirtiler, etmen ayrımı ve saha değerlendirmeleri.</p>
-          </div>
-        </div>
-
-        <!-- Kategori Filtreleri ve Arama -->
-        <div class="filter-toolbar">
-          <div class="filter-buttons" role="group" aria-label="Teşhis kategorisi filtreleri">
-            <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
-            <button type="button" class="filter-btn" data-filter="zararli">Zararlı</button>
-            <button type="button" class="filter-btn" data-filter="hastalik">Hastalık</button>
-            <button type="button" class="filter-btn" data-filter="fizyolojik">Eksiklik / Fizyolojik</button>
-          </div>
-
-          <div class="search-box">
-            <label for="record-search" class="sr-only" style="position:absolute;left:-9999px;">Kayıtlarda ara</label>
-            <input type="search" id="record-search" placeholder="Ürün, belirti veya etmen ara (örn. trips, biber)..." />
-          </div>
-        </div>
-
-        <!-- Saha Kayıtları Listesi -->
-        <div class="records-grid" id="records-container">
-
-          <!-- ================================================================
-               ÖRNEK KAYIT 1 (ZARARLI) - Çoğaltmak için <article> bloğunu kopyalayın
-               data-category değerleri: "zararli", "hastalik", "fizyolojik"
-               ================================================================ -->
-          <article class="record-card" data-category="zararli">
-            <div class="card-media">
-              <div class="photo-placeholder">
-                <!-- <img src="gorseller/trips-biber.jpg" alt="Biber yaprağında trips gümüşlenme belirtisi" /> -->
-                <span class="placeholder-title">[Saha Fotoğrafı: Biber Yaprak Altı &amp; Çiçek İçi]</span>
-                <span class="placeholder-hint">Yaprak alt yüzeyindeki gümüşi emgi lekeleri ve siyah dışkı noktaları</span>
-              </div>
-            </div>
-
-            <div class="card-body">
-              <div class="card-top-meta">
-                <span class="cat-tag cat-zararli">Zararlı</span>
-                <span class="record-date">14 Kasım 2026</span>
-              </div>
-
-              <h3 class="record-title">Sera Biberinde Çiçek Tripsi Popülasyon Artışı ve Erken Emgi Belirtileri</h3>
-              <div class="record-location">📍 Kumluca / Örtüaltı Sivri &amp; Kapya Biber • Çiçeklenme – Meyve Tutum Dönemi</div>
-
-              <div class="diag-fields">
-                <div class="diag-row">
-                  <strong>Görülen Belirti (Organ &amp; Bulgu)</strong>
-                  <span>Genç yaprak alt yüzeylerinde gümüşi-sedefimsi lekelenmeler, yaprak kenarlarında hafif yukarı kıvrılma ve çiçek taç yapraklarında kahverengileşme.</span>
-                </div>
-                <div class="diag-row">
-                  <strong>Muhtemel Teşhis / Etmen &amp; Ayırt Edici Nokta</strong>
-                  <span><em>Frankliniella occidentalis</em> (Batı Çiçek Tripsi). Kırmızı örümcek emgisinden farklı olarak yaprak altında ağ görülmez; gümüşi doku üzerinde toplu iğne ucu büyüklüğünde siyah dışkı benekleri ayırt edicidir.</span>
-                </div>
-              </div>
-
-              <p class="record-summary">
-                Sera yan havalandırma tülündeki yırtılmalar ve gündüz sıcaklığının 26°C üzerine çıkmasıyla çiçek içi ergin sayısında artış gözlendi. Faydalı avcı akar salımı öncesi yoğunluk haritası çıkarıldı.
-              </p>
-
-              <!-- Modal içinde ve yazdırmada açılacak detaylı saha yorumu -->
-              <div class="full-article-content" hidden>
-                <p>
-                  <strong>Saha Gözlem Detayı:</strong> Parsel genelinde 20 bitkide yapılan çiçek silkeleme kontrolünde çiçek başına ortalama 4–6 ergin ve larva tespit edildi. Yoğunluğun özellikle güney cephedeki giriş kapısına yakın ilk 4 sırada kümelendiği görüldü.
-                </p>
-                <p>
-                  <strong>Ayırt Edici Saha Notu:</strong> Meyve sapı çanağı altında başlayan erken dönem gümüşlenme ve mantarımsı doku oluşumu (bronzlaşma), ilerleyen haftalarda pazar değerini düşüren şekil bozukluklarına yol açmaktadır. Virüs vektörlüğü (TSWV) riski nedeniyle yabancı ot temizliği ve mavi yapışkan tuzak kontrolleri sıklaştırılmalıdır.
-                </p>
-                <p>
-                  <strong>Değerlendirme:</strong> <em>Orius laevigatus</em> ve <em>Amblyseius swirskii</em> popülasyonunu baskılamayacak seçici etki mekanizmalı (IRAC rotasyonuna uygun) müdahale planlandı.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <span style="font-size:0.8rem; color:var(--text-muted);">Kayıt No: #SH-01</span>
-                <button type="button" class="read-more-btn" onclick="openRecordModal(this)">
-                  Detaylı Saha Yorumunu Oku →
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               ÖRNEK KAYIT 2 (HASTALIK)
-               ================================================================ -->
-          <article class="record-card" data-category="hastalik">
-            <div class="card-media">
-              <div class="photo-placeholder">
-                <!-- <img src="gorseller/kursuni-kuf.jpg" alt="Gövde budama yarasında kurşuni küf miselyumu" /> -->
-                <span class="placeholder-title">[Saha Fotoğrafı: Gövde Budama Yarası &amp; Meyve Çanağı]</span>
-                <span class="placeholder-hint">Yüksek nem sonrası budama noktasında gri-kahverengi spor tabakası</span>
-              </div>
-            </div>
-
-            <div class="card-body">
-              <div class="card-top-meta">
-                <span class="cat-tag cat-hastalik">Hastalık</span>
-                <span class="record-date">22 Kasım 2026</span>
-              </div>
-
-              <h3 class="record-title">Gece Nem Yükselmesine Bağlı Gövde Kaynaklı Kurşuni Küf Başlangıcı</h3>
-              <div class="record-location">📍 Mavikent / Yüksek Tünel Domates • Hasat Dönemi</div>
-
-              <div class="diag-fields">
-                <div class="diag-row">
-                  <strong>Görülen Belirti (Organ &amp; Bulgu)</strong>
-                  <span>Alt yaprak budama yaralarında ıslak görünümlü kahverengi çöküntü, gövdeyi çevrelemeye başlayan lezyonlar ve üzerinde gri tozlu spor örtüsü.</span>
-                </div>
-                <div class="diag-row">
-                  <strong>Muhtemel Teşhis / Etmen &amp; Ayırt Edici Nokta</strong>
-                  <span><em>Botrytis cinerea</em> (Kurşuni Küf). Gövde zamklanması veya bakteriyel kanserden farklı olarak lezyon yüzeyine dokunulduğunda duman şeklinde gri konidi sporları dağılır.</span>
-                </div>
-              </div>
-
-              <p class="record-summary">
-                Sabah erken saatlerde sera içi bağıl nemin %90 üzerinde kalması ve çiğ damlalarının yaprak/gövde üzerinde kurumaması enfeksiyonu tetiklemiş. Budama zamanlaması ve havalandırma rejimi gözden geçirildi.
-              </p>
-
-              <div class="full-article-content" hidden>
-                <p>
-                  <strong>Saha Gözlem Detayı:</strong> Bulutlu ve yağışlı geçen 3 günün ardından yapılan yaprak alma işlemi sonrası, yara dokuları kurumadan gece neminin yükselmesiyle gövde boğumlarında enfeksiyon odakları oluştuğu saptandı.
-                </p>
-                <p>
-                  <strong>Ayırt Edici Saha Notu:</strong> Meyve uçlarında görülen "hayalet leke" (ghost spot) halkaları da aynı serada etmenin aktif sporulasyon yaptığının erken göstergesidir. Gövdeyi tamamen saran lezyonlar üst aksamda ani solgunluğa neden olur.
-                </p>
-                <p>
-                  <strong>Değerlendirme:</strong> Budama işlemlerinin sabah güneş yükselip nem düştükten sonra yapılması, hastalıklı bitki artıklarının kapalı torba ile sera dışına çıkarılması ve kalsiyum dengesinin korunması önerildi.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <span style="font-size:0.8rem; color:var(--text-muted);">Kayıt No: #SH-02</span>
-                <button type="button" class="read-more-btn" onclick="openRecordModal(this)">
-                  Detaylı Saha Yorumunu Oku →
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               ÖRNEK KAYIT 3 (EKSİKLİK / FİZYOLOJİK)
-               ================================================================ -->
-          <article class="record-card" data-category="fizyolojik">
-            <div class="card-media">
-              <div class="photo-placeholder">
-                <!-- <img src="gorseller/magnezyum-noksanligi.jpg" alt="Yaşlı yapraklarda damar arası sararma" /> -->
-                <span class="placeholder-title">[Saha Fotoğrafı: Alt &amp; Orta Kat Yaprak Dokusu]</span>
-                <span class="placeholder-hint">Ana damarlar yeşil kalırken damar aralarında simetrik sararma</span>
-              </div>
-            </div>
-
-            <div class="card-body">
-              <div class="card-top-meta">
-                <span class="cat-tag cat-fizyolojik">Eksiklik / Fizyolojik</span>
-                <span class="record-date">28 Kasım 2026</span>
-              </div>
-
-              <h3 class="record-title">Yoğun Meyve Yükü Döneminde Yaşlı Yapraklarda Magnezyum Noksanlığı</h3>
-              <div class="record-location">📍 Beykonak / Sera Patlıcan &amp; Biber • 3. ve 4. Kırım Dönemi</div>
-
-              <div class="diag-fields">
-                <div class="diag-row">
-                  <strong>Görülen Belirti (Organ &amp; Bulgu)</strong>
-                  <span>Önce yaşlı (alt) yapraklarda başlayan, ana ve yan damarların yeşil kalıp damar aralarının açık sarı-portakal tonuna döndüğü kloroz.</span>
-                </div>
-                <div class="diag-row">
-                  <strong>Muhtemel Teşhis / Etmen &amp; Ayırt Edici Nokta</strong>
-                  <span>Magnezyum (Mg) Noksanlığı / Potasyum Antagonizması. Demir eksikliğinden en net farkı belirtinin tepe sürgünlerinde değil, yaşlı yapraklarda başlamasıdır.</span>
-                </div>
-              </div>
-
-              <p class="record-summary">
-                Meyve irileştirme amacıyla potasyum ağırlıklı gübrelemeye geçilmesiyle kök bölgesinde K–Mg rekabeti oluşmuş. Kök sıcaklığının düşmesi de alımı yavaşlatmış durumda.
-              </p>
-
-              <div class="full-article-content" hidden>
-                <p>
-                  <strong>Saha Gözlem Detayı:</strong> Bitki üzerinde eşzamanlı meyve yükünün arttığı dönemde, alt yapraklardaki hareketli magnezyumun genç meyvelere taşınması nedeniyle yaşlı yapraklarda tipik "balıksırtı" görünümünde damar arası sararma gözlemlendi.
-                </p>
-                <p>
-                  <strong>Ayırt Edici Saha Notu:</strong> Yaprak altında herhangi bir zararlı emgisi veya sporulasyon bulunmamaktadır. Sararan dokular zamanla nekrotik kahverengi lekelere dönüşerek fotosentez alanını daraltır.
-                </p>
-                <p>
-                  <strong>Değerlendirme:</strong> Damla sulama programındaki K:Mg oranının dengelenmesi ve gece soğuklarında kök alımı kısıtlı olduğu için yapraktan magnezyum takviyesi ile desteklenmesi değerlendirildi.
-                </p>
-              </div>
-
-              <div class="card-footer">
-                <span style="font-size:0.8rem; color:var(--text-muted);">Kayıt No: #SH-03</span>
-                <button type="button" class="read-more-btn" onclick="openRecordModal(this)">
-                  Detaylı Saha Yorumunu Oku →
-                </button>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Arama/filtre sonucunda eşleşme bulunmazsa gösterilir -->
-        <div class="no-results" id="no-results-msg">
-          Seçili kategori veya arama kriterine uygun saha kaydı bulunamadı.
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3. BÖLÜM: SERTİFİKALAR VE EĞİTİMLER
-         ====================================================================== -->
-    <section id="sertifikalar" class="cert-section" aria-labelledby="certs-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 id="certs-heading">Sertifikalar, Eğitimler ve Mesleki Yetkinlikler</h2>
-            <p>Tarım, bitki koruma ve saha uygulamaları kapsamında tamamlanan eğitim ve belgeler.</p>
-          </div>
-        </div>
-
-        <!-- ==================================================================
-             YENİ SERTİFİKA EKLEME NOTU:
-             Aşağıdaki <article class="cert-card"> bloklarından birini kopyalayıp
-             yapıştırarak başlık, veren kurum, tarih ve açıklama alanlarını güncelleyin.
-             ================================================================== -->
-        <div class="cert-grid">
-
-          <!-- Sertifika Kartı 1 -->
-          <article class="cert-card">
-            <div class="cert-header">
-              <h3 class="cert-title">Bitki Koruma Ön Lisans Diploması</h3>
-              <span class="cert-status">Mezun • Belgelendirildi</span>
-            </div>
-            <div class="cert-issuer">Mehmet Akif Ersoy Üniversitesi • Ziraat Teknikeri</div>
-            <p class="cert-desc">
-              Entomoloji, fitopatoloji, herboloji, tarımsal mücadele yöntemleri ve bitki koruma ürünleri
-              uygulama teknikleri üzerine yükseköğretim uzmanlığı.
-            </p>
-            <div class="cert-preview-box">
-              <span>Belge / Doğrulama Notu: E-Devlet Mezuniyet Belgesi</span>
-              <!-- Belge görseli veya PDF linki eklemek için href="#" kısmını güncelleyin -->
-              <a href="#sertifikalar" onclick="alert('Buraya sertifika görselinizin veya PDF dosyanızın bağlantısını ekleyebilirsiniz.'); return false;">Önizleme</a>
-            </div>
-          </article>
-
-          <!-- Sertifika Kartı 2 -->
-          <article class="cert-card">
-            <div class="cert-header">
-              <h3 class="cert-title">Sürdürülebilir Bitki Koruma ve Entegre Mücadele (IPM)</h3>
-              <span class="cert-status">2026 • Tamamlandı</span>
-            </div>
-            <div class="cert-issuer">FAO eLearning Academy / Tarımsal Eğitim Programı</div>
-            <p class="cert-desc">
-              Zararlı ekonomik zarar eşiği takibi, biyolojik mücadele etmenlerinin korunması ve
-              direnç yönetimi (IRAC/FRAC) odaklı saha uygulamaları.
-            </p>
-            <div class="cert-preview-box">
-              <span>Sertifika Kodu: [Belge No / Doğrulama Kodu]</span>
-              <a href="#sertifikalar" onclick="alert('Sertifika görseli yer tutucusu: gorseller/sertifika-ipm.jpg'); return false;">Belge Görseli</a>
-            </div>
-          </article>
-
-          <!-- Sertifika Kartı 3 -->
-          <article class="cert-card">
-            <div class="cert-header">
-              <h3 class="cert-title">Tarımsal Yayım, Üretici İletişimi ve Saha Danışmanlığı</h3>
-              <span class="cert-status">2026 • Tamamlandı</span>
-            </div>
-            <div class="cert-issuer">HEMBA / e-Yaygın &amp; BTK Akademi Sertifika Programları</div>
-            <p class="cert-desc">
-              Üretici saha ziyaretlerinde etkili teknik iletişim, kayıt tutma ve tarımsal
-              bilgilendirme süreçlerine yönelik mesleki gelişim sertifikaları.
-            </p>
-            <div class="cert-preview-box">
-              <span>Belge Durumu: Dijital Doğrulanabilir Sertifika</span>
-              <a href="#sertifikalar" onclick="alert('Sertifika görseli yer tutucusu: gorseller/sertifika-iletisim.jpg'); return false;">Belge Görseli</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         4. BÖLÜM: SAHA NOTU PAYLAŞIMI VE İLETİŞİM ALANI
-         ====================================================================== -->
-    <section id="iletisim" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 id="contact-heading">Saha Gözlemi Paylaş &amp; İletişime Geç</h2>
-            <p>Üreticiler ve meslektaşlar için saha bulgusu bildirme veya teknik görüş alışverişi formu.</p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <!-- Sol Bilgi Kartı -->
-          <div class="contact-info-box">
-            <h3>Saha Notu ve Gözlem İletişimi</h3>
-            <p>
-              Arazinizde veya seranızda karşılaştığınız sıra dışı yaprak, gövde, kök ya da meyve
-              belirtilerini kısaca paylaşabilir; bölgesel zararlı yoğunlukları hakkında bilgi alışverişinde bulunabilirsiniz.
-            </p>
-            <ul class="info-list">
-              <li>
-                <strong>Çalışma Alanı</strong>
-                Antalya / Kumluca ve çevresi örtüaltı &amp; açık alan üretimi
-              </li>
-              <li>
-                <strong>E-Posta İletişimi</strong>
-                ornek.ziraat@eposta.com
-              </li>
-              <li>
-                <strong>Not</strong>
-                Bu sayfadaki yazılar saha gözlemi ve mesleki bilgi paylaşımı niteliğindedir.
-              </li>
-            </ul>
-          </div>
-
-          <!-- Sağ Form İskeleti (Statik / İstemci Taraflı Önizleme) -->
-          <form class="contact-form" id="field-contact-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="sender-name">Ad Soyad / Üretici veya Meslektaş</label>
-                <input type="text" id="sender-name" name="name" placeholder="Örn. Ahmet Yılmaz" required />
-              </div>
-              <div class="form-group">
-                <label for="sender-contact">E-Posta veya Telefon</label>
-                <input type="text" id="sender-contact" name="contact" placeholder="ornek@mail.com" required />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="crop-info">Ürün ve Yetiştirme Ortamı</label>
-                <input type="text" id="crop-info" name="crop" placeholder="Örn. Sera Kapya Biber / Domates" required />
-              </div>
-              <div class="form-group">
-                <label for="obs-type">Gözlem Konusu</label>
-                <select id="obs-type" name="type">
-                  <option value="Zararlı Gözlemi">Zararlı Gözlemi</option>
-                  <option value="Hastalık Belirtisi">Hastalık Belirtisi</option>
-                  <option value="Beslenme / Fizyolojik Durum">Beslenme / Fizyolojik Durum</option>
-                  <option value="Genel Mesleki İletişim">Genel Mesleki İletişim</option>
-                </select>
-              </div>
+    <!-- Giriş (Başlangıç) Ekranı -->
+    <div class="modal-backdrop" id="startModal">
+        <div class="modal-card">
+            <div class="game-logo">
+                <h1>HÜCRE SAVAŞI</h1>
+                <p>Büyü, Bölün, Rakiplerini Yut ve Lider Ol!</p>
             </div>
 
             <div class="form-group">
-              <label for="obs-notes">Saha Belirtisi ve Gözlem Notu</label>
-              <textarea id="obs-notes" name="notes" rows="4" placeholder="Belirtinin bitkinin hangi bölümünde (alt/üst yaprak, gövde, çiçek, meyve) görüldüğünü ve başlangıç zamanını yazınız..." required></textarea>
+                <label class="form-label" for="playerNameInput">Oyuncu Adı</label>
+                <input type="text" id="playerNameInput" class="text-input" placeholder="Takma adınızı girin..." maxlength="16" value="Kaptan Hücre">
             </div>
 
-            <button type="submit" class="btn btn-primary">Saha Notunu Gönder / Hazırla</button>
-            <div class="form-feedback" id="form-feedback" role="status"></div>
-          </form>
+            <div class="form-group">
+                <label class="form-label">Hücre Deseni (Skin) Seçin</label>
+                <div class="skin-grid" id="skinGrid"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Arena Teması</label>
+                <div class="theme-selector">
+                    <button type="button" class="theme-btn selected" data-theme="light">
+                        <span>⬜ Klasik Izgara</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme="dark">
+                        <span>🌌 Karanlık Neon</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="play-btn" id="startGameBtn">OYUNA BAŞLA</button>
+
+            <div class="controls-guide">
+                <strong>Nasıl Oynanır?</strong><br>
+                • <strong>Fare / Dokunmatik:</strong> Hücreyi yönlendirir.<br>
+                • <strong>SPACE (Boşluk):</strong> Hücreyi ikiye bölerek ileri fırlatır.<br>
+                • <strong>W Tuşu:</strong> Kütle fırlatır (virüsleri 7 kez beslersen patlayıp çoğalır!).<br>
+                • <strong>Yeşil Virüsler:</strong> Küçükken saklan, büyükken uzak dur!
+            </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ========================================================================
-       DETAYLI SAHA YAZISI OKUMA MODALI
-       ======================================================================== -->
-  <div class="modal-backdrop" id="record-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <span id="modal-category-badge" class="cat-tag">Kategori</span>
-        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Pencereyi kapat">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div id="modal-date" class="record-date"></div>
-        <h3 id="modal-title"></h3>
-        <div id="modal-location" class="record-location" style="margin-top:0.35rem;"></div>
-        <div id="modal-diag-box" class="diag-fields"></div>
-        <div id="modal-full-text" class="modal-full-text"></div>
-      </div>
     </div>
-  </div>
 
-  <!-- ========================================================================
-       ALT BİLGİ (FOOTER)
-       ======================================================================== -->
-  <footer>
-    <div class="container">
-      <p>© 2026 Adınız Soyadınız — Saha Gözlem, Bitki Koruma Teşhis Notları ve Mesleki Portfolyo</p>
-    </div>
-  </footer>
+    <!-- Oyun Sonu (Game Over) Ekranı -->
+    <div class="modal-backdrop hidden" id="gameOverModal">
+        <div class="modal-card">
+            <div class="game-logo">
+                <h1 style="background: linear-gradient(135deg, #ef4444, #f59e0b); -webkit-background-clip: text;">YUTULDUN!</h1>
+                <p id="killerText">Daha büyük bir hücre tarafından yutuldun.</p>
+            </div>
 
-  <!-- ========================================================================
-       KOPYALA-YAPIŞTIR HAZIR HTML BLOK ŞABLONLARI (YORUM İÇİNDE)
-       ========================================================================
+            <div class="gameover-stats">
+                <div class="go-stat-box">
+                    <div class="val" id="statMaxMass" style="color: #10b981;">0</div>
+                    <div class="lbl">En Yüksek Kütle</div>
+                </div>
+                <div class="go-stat-box">
+                    <div class="val" id="statEaten" style="color: #3b82f6;">0</div>
+                    <div class="lbl">Yenilen Hücre</div>
+                </div>
+                <div class="go-stat-box">
+                    <div class="val" id="statTime" style="color: #f59e0b;">00:00</div>
+                    <div class="lbl">Hayatta Kalma</div>
+                </div>
+            </div>
 
-  1) YENİ SAHA TEŞHİS YAZISI EKLEMEK İÇİN AŞAĞIDAKİ BLOĞU #records-container İÇİNE YAPIŞTIRIN:
-  (data-category için "zararli", "hastalik" veya "fizyolojik" yazın)
-
-  <article class="record-card" data-category="zararli">
-    <div class="card-media">
-      <div class="photo-placeholder">
-        <span class="placeholder-title">[Saha Fotoğrafı Başlığı]</span>
-        <span class="placeholder-hint">Görüntü açıklaması buraya yazılır</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-top-meta">
-        <span class="cat-tag cat-zararli">Zararlı</span>
-        <span class="record-date">GG Ay 2026</span>
-      </div>
-      <h3 class="record-title">Teşhis Yazısı Başlığı</h3>
-      <div class="record-location">📍 Konum / Ürün • Gelişme Dönemi</div>
-      <div class="diag-fields">
-        <div class="diag-row">
-          <strong>Görülen Belirti (Organ &amp; Bulgu)</strong>
-          <span>Yaprak, gövde, kök veya meyvede gözlenen bulgular.</span>
+            <button class="play-btn" id="restartGameBtn">TEKRAR OYNA</button>
         </div>
-        <div class="diag-row">
-          <strong>Muhtemel Teşhis / Etmen &amp; Ayırt Edici Nokta</strong>
-          <span>Zararlı veya hastalık etmeni ve benzerlerinden ayıran temel özellik.</span>
-        </div>
-      </div>
-      <p class="record-summary">
-        Kart üzerinde görünecek kısa saha özeti.
-      </p>
-      <div class="full-article-content" hidden>
-        <p><strong>Saha Gözlem Detayı:</strong> Detaylı açıklama paragrafı.</p>
-        <p><strong>Ayırt Edici Saha Notu:</strong> Ek teknik değerlendirme.</p>
-      </div>
-      <div class="card-footer">
-        <span style="font-size:0.8rem; color:var(--text-muted);">Kayıt No: #SH-04</span>
-        <button type="button" class="read-more-btn" onclick="openRecordModal(this)">
-          Detaylı Saha Yorumunu Oku →
-        </button>
-      </div>
     </div>
-  </article>
 
-  2) YENİ SERTİFİKA KARTI EKLEMEK İÇİN AŞAĞIDAKİ BLOĞU .cert-grid İÇİNE YAPIŞTIRIN:
+    <script>
+        /**
+         * =====================================================================
+         * HÜCRE SAVAŞI (AGAR.IO) - TAM KAPSAMLI TARAYICI OYUN MOTORU
+         * =====================================================================
+         */
 
-  <article class="cert-card">
-    <div class="cert-header">
-      <h3 class="cert-title">Sertifika veya Eğitim Adı</h3>
-      <span class="cert-status">2026 • Tamamlandı</span>
-    </div>
-    <div class="cert-issuer">Veren Kurum Adı</div>
-    <p class="cert-desc">
-      Eğitimin kapsamı ve kazandırdığı mesleki yetkinlik hakkında kısa açıklama.
-    </p>
-    <div class="cert-preview-box">
-      <span>Belge / Doğrulama Notu: ...</span>
-      <a href="gorseller/sertifika.pdf" target="_blank" rel="noopener">Belgeyi Aç</a>
-    </div>
-  </article>
+        /* ---------------------------------------------------------------------
+           1. WEB AUDIO API SENTETİK SES SİSTEMİ
+           --------------------------------------------------------------------- */
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
 
-  ========================================================================== -->
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
 
-  <!-- ========================================================================
-       MİNİMAL JAVASCRIPT (FİLTRELEME, ARAMA, DETAY MODALI VE FORM ÖNİZLEME)
-       ======================================================================== -->
-  <script>
-    (function () {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const searchInput = document.getElementById('record-search');
-      const cards = document.querySelectorAll('.record-card');
-      const noResultsMsg = document.getElementById('no-results-msg');
+            toggle() {
+                this.enabled = !this.enabled;
+                return this.enabled;
+            }
 
-      let activeCategory = 'all';
+            playPop(freq = 450, duration = 0.07, vol = 0.06) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
+                    gain.gain.setValueAtTime(vol, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + duration);
+                } catch (e) {}
+            }
 
-      function filterRecords() {
-        const query = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
+            playSplit() {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.14);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } catch (e) {}
+            }
 
-        cards.forEach((card) => {
-          const cardCat = card.getAttribute('data-category');
-          const textContent = card.textContent.toLowerCase();
+            playEatCell() {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.linearRampToValueAtTime(580, now + 0.12);
+                    osc.frequency.linearRampToValueAtTime(760, now + 0.22);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } catch (e) {}
+            }
 
-          const matchesCategory = activeCategory === 'all' || cardCat === activeCategory;
-          const matchesSearch = query === '' || textContent.includes(query);
+            playVirusPop() {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.35);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } catch (e) {}
+            }
+        }
 
-          if (matchesCategory && matchesSearch) {
-            card.classList.remove('hidden');
-            visibleCount++;
-          } else {
-            card.classList.add('hidden');
-          }
-        });
+        /* ---------------------------------------------------------------------
+           2. ÖZEL CANVAS HÜCRE DESENLERİ (SKINS) VE RENKLER
+           --------------------------------------------------------------------- */
+        const SKINS = [
+            { id: 'classic_emerald', name: 'Zümrüt', color: '#10b981', border: '#047857' },
+            { id: 'turkiye', name: 'Türkiye', color: '#e30a17', border: '#990009' },
+            { id: 'earth', name: 'Dünya', color: '#2563eb', border: '#1d4ed8' },
+            { id: 'planet', name: 'Satürn', color: '#f59e0b', border: '#b45309' },
+            { id: 'radioactive', name: 'Nükleer', color: '#eab308', border: '#18181b' },
+            { id: 'eye', name: 'Gözcü', color: '#f8fafc', border: '#475569' },
+            { id: 'cyber_pink', name: 'Neon Pembe', color: '#ec4899', border: '#9d174d' },
+            { id: 'royal_purple', name: 'Kozmik Mor', color: '#8b5cf6', border: '#5b21b6' }
+        ];
 
-        noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
-      }
+        const BOT_NAMES = [
+            'Anadolu Kaplanı', 'Kral Hücre', 'Gece Avcısı', 'Boğazın Efendisi',
+            'Zehirli Mantar', 'Süpernova', 'Bölünme Ustası', 'Karadelik',
+            'Yıldız Tozu', 'Kızıl Elma', 'Fırtına', 'Gölge Savaşçı',
+            'Atom Karınca', 'Mega Kütle', 'Çılgın Profesör', 'Kurtlar Sofrası',
+            'Mavi Şimşek', 'Poyraz', 'Efsane', 'Avcı_TR', 'Kaos', 'İmparator',
+            'Taktik Dehası', 'Sessiz Tehlike', 'Zümrüt Anka'
+        ];
 
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          activeCategory = btn.getAttribute('data-filter');
-          filterRecords();
-        });
-      });
+        const PELLET_COLORS = [
+            '#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16',
+            '#10b981', '#06b6d4', '#3b82f6', '#6366f1', '#8b5cf6', '#ec4899'
+        ];
 
-      searchInput.addEventListener('input', filterRecords);
+        // Özel Desen Çizici (Hem oyun içi hücrelerde hem giriş ekranı önizlemelerinde kullanılır)
+        function drawCellSkin(ctx, x, y, radius, skinId, baseColor, borderColor) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.clip();
 
-      // Modal İşlemleri
-      const modal = document.getElementById('record-modal');
-      const closeModalBtn = document.getElementById('modal-close-btn');
+            // Ana Dolgu
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 
-      window.openRecordModal = function (buttonEl) {
-        const card = buttonEl.closest('.record-card');
-        if (!card) return;
+            if (skinId === 'turkiye') {
+                // Türk Bayrağı Hilal ve Yıldız Çizimi
+                ctx.fillStyle = '#e30a17';
+                ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 
-        const badge = card.querySelector('.cat-tag');
-        const modalBadge = document.getElementById('modal-category-badge');
-        modalBadge.textContent = badge.textContent;
-        modalBadge.className = badge.className;
+                // Dış beyaz ay
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(x - radius * 0.16, y, radius * 0.48, 0, Math.PI * 2);
+                ctx.fill();
 
-        document.getElementById('modal-date').textContent = card.querySelector('.record-date').textContent;
-        document.getElementById('modal-title').textContent = card.querySelector('.record-title').textContent;
-        document.getElementById('modal-location').textContent = card.querySelector('.record-location').textContent;
-        document.getElementById('modal-diag-box').innerHTML = card.querySelector('.diag-fields').innerHTML;
+                // İç kırmızı kesim
+                ctx.fillStyle = '#e30a17';
+                ctx.beginPath();
+                ctx.arc(x - radius * 0.04, y, radius * 0.38, 0, Math.PI * 2);
+                ctx.fill();
 
-        const summaryHtml = '<p>' + card.querySelector('.record-summary').textContent + '</p>';
-        const fullHtml = card.querySelector('.full-article-content').innerHTML;
-        document.getElementById('modal-full-text').innerHTML = summaryHtml + fullHtml;
+                // 5 Köşeli Yıldız
+                ctx.fillStyle = '#ffffff';
+                drawStar(ctx, x + radius * 0.34, y, 5, radius * 0.22, radius * 0.09, -Math.PI / 10);
 
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      };
+            } else if (skinId === 'earth') {
+                // Dünya Kıtaları
+                ctx.fillStyle = '#1d4ed8';
+                ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+                ctx.fillStyle = '#22c55e';
 
-      function closeModal() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
+                ctx.beginPath();
+                ctx.ellipse(x - radius * 0.35, y - radius * 0.2, radius * 0.35, radius * 0.25, 0.3, 0, Math.PI * 2);
+                ctx.ellipse(x + radius * 0.3, y + radius * 0.25, radius * 0.4, radius * 0.28, -0.4, 0, Math.PI * 2);
+                ctx.ellipse(x + radius * 0.25, y - radius * 0.45, radius * 0.22, radius * 0.15, 0.1, 0, Math.PI * 2);
+                ctx.fill();
 
-      closeModalBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-      });
+            } else if (skinId === 'planet') {
+                // Gaz Devi Gezegen Şeritleri ve Halkası
+                const grad = ctx.createLinearGradient(x - radius, y - radius, x + radius, y + radius);
+                grad.addColorStop(0, '#f59e0b');
+                grad.addColorStop(0.5, '#d97706');
+                grad.addColorStop(1, '#78350f');
+                ctx.fillStyle = grad;
+                ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 
-      // İletişim Formu İstemci Taraflı Bildirim
-      const contactForm = document.getElementById('field-contact-form');
-      const formFeedback = document.getElementById('form-feedback');
+                ctx.fillStyle = 'rgba(254, 243, 199, 0.35)';
+                ctx.fillRect(x - radius, y - radius * 0.35, radius * 2, radius * 0.18);
+                ctx.fillRect(x - radius, y + radius * 0.15, radius * 2, radius * 0.22);
 
-      contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const crop = document.getElementById('crop-info').value.trim();
+                ctx.strokeStyle = 'rgba(253, 230, 138, 0.8)';
+                ctx.lineWidth = Math.max(2, radius * 0.12);
+                ctx.beginPath();
+                ctx.ellipse(x, y, radius * 0.85, radius * 0.25, -0.35, 0, Math.PI * 2);
+                ctx.stroke();
 
-        formFeedback.style.display = 'block';
-        formFeedback.textContent =
-          'Teşekkürler ' + name + '. "' + crop + '" için saha gözlem notunuz hazırlandı. ' +
-          '(Canlı yayında bu formu Formspree veya e-posta bağlantısına yönlendirebilirsiniz.)';
-        contactForm.reset();
-      });
-    })();
-  </script>
+            } else if (skinId === 'radioactive') {
+                // Radyoaktif Sembol
+                ctx.fillStyle = '#facc15';
+                ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+                ctx.fillStyle = '#18181b';
+                for (let i = 0; i < 3; i++) {
+                    const startAng = (i * Math.PI * 2) / 3 - Math.PI / 6;
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.arc(x, y, radius * 0.72, startAng, startAng + Math.PI / 3);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(x, y, radius * 0.22, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#18181b';
+                ctx.beginPath();
+                ctx.arc(x, y, radius * 0.13, 0, Math.PI * 2);
+                ctx.fill();
+
+            } else if (skinId === 'eye') {
+                // İris ve Göz Bebeği
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath();
+                ctx.arc(x, y, radius * 0.52, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#090d16';
+                ctx.beginPath();
+                ctx.arc(x, y, radius * 0.26, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(x - radius * 0.14, y - radius * 0.14, radius * 0.11, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+
+            // Dış Çerçeve (Kenarlık)
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.lineWidth = Math.max(3, radius * 0.08);
+            ctx.strokeStyle = borderColor;
+            ctx.stroke();
+        }
+
+        function drawStar(ctx, cx, cy, spikes, outerRadius, innerRadius, rotOffset = 0) {
+            let rot = (Math.PI / 2) * 3 + rotOffset;
+            let x = cx;
+            let y = cy;
+            const step = Math.PI / spikes;
+
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                x = cx + Math.cos(rot) * outerRadius;
+                y = cy + Math.sin(rot) * outerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+
+                x = cx + Math.cos(rot) * innerRadius;
+                y = cy + Math.sin(rot) * innerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        /* ---------------------------------------------------------------------
+           3. OYUN FİZİĞİ VE VARLIK YÖNETİMİ
+           --------------------------------------------------------------------- */
+        class AgarGame {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.minimap = document.getElementById('minimapCanvas');
+                this.mctx = this.minimap.getContext('2d');
+
+                this.sound = new SoundFX();
+
+                // Dünya Ayarları
+                this.worldSize = 3600;
+                this.maxCellsPerPlayer = 16;
+                this.minSplitMass = 36;
+                this.minEjectMass = 35;
+                this.ejectMassAmount = 14;
+
+                // Seçimler
+                this.selectedSkin = SKINS[0];
+                this.theme = 'light'; // 'light' veya 'dark'
+                this.playerName = 'Kaptan Hücre';
+
+                // Oyun Durumu
+                this.isPlaying = false;
+                this.players = [];
+                this.pellets = [];
+                this.ejectedMasses = [];
+                this.viruses = [];
+
+                // Kamera Durumu
+                this.camera = {
+                    x: this.worldSize / 2,
+                    y: this.worldSize / 2,
+                    zoom: 1
+                };
+
+                // Fare / Dokunmatik Hedef Koordinatları (Ekran merkezine göre)
+                this.mouse = { x: 0, y: 0 };
+
+                // İstatistikler
+                this.stats = {
+                    maxMass: 35,
+                    eatenCells: 0,
+                    startTime: 0,
+                    killerName: ''
+                };
+
+                this.lastTime = 0;
+                this.hudTimer = 0;
+
+                this.initUI();
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                this.bindInputs();
+
+                // Arka planda canlı demo sahnesi başlat
+                this.setupDemoWorld();
+                requestAnimationFrame((t) => this.loop(t));
+            }
+
+            // Kütle <-> Yarıçap Dönüşümü (Alan = Kütle * Sabit)
+            massToRadius(mass) {
+                return Math.sqrt(mass * 42);
+            }
+
+            initUI() {
+                // Desen (Skin) önizleme kartlarını oluştur
+                const skinGrid = document.getElementById('skinGrid');
+                SKINS.forEach((skin, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'skin-option' + (index === 0 ? ' selected' : '');
+                    
+                    const cvs = document.createElement('canvas');
+                    cvs.width = 64;
+                    cvs.height = 64;
+                    cvs.className = 'skin-preview';
+                    const pctx = cvs.getContext('2d');
+                    drawCellSkin(pctx, 32, 32, 29, skin.id, skin.color, skin.border);
+
+                    const span = document.createElement('span');
+                    span.className = 'skin-name';
+                    span.textContent = skin.name;
+
+                    div.appendChild(cvs);
+                    div.appendChild(span);
+
+                    div.addEventListener('click', () => {
+                        document.querySelectorAll('.skin-option').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                        this.selectedSkin = skin;
+                    });
+
+                    skinGrid.appendChild(div);
+                });
+
+                // Tema butonları
+                document.querySelectorAll('.theme-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        this.theme = btn.dataset.theme;
+                    });
+                });
+
+                // Başlat & Tekrar Oyna Butonları
+                document.getElementById('startGameBtn').addEventListener('click', () => this.startGame());
+                document.getElementById('restartGameBtn').addEventListener('click', () => this.startGame());
+
+                // HUD Butonları
+                document.getElementById('soundBtn').addEventListener('click', () => {
+                    this.sound.init();
+                    const on = this.sound.toggle();
+                    document.getElementById('soundIcon').textContent = on ? '🔊' : '🔇';
+                    document.getElementById('soundText').textContent = on ? 'Ses Açık' : 'Ses Kapalı';
+                });
+
+                document.getElementById('menuBtn').addEventListener('click', () => {
+                    this.isPlaying = false;
+                    document.getElementById('hudLayer').style.display = 'none';
+                    document.getElementById('gameOverModal').classList.add('hidden');
+                    document.getElementById('startModal').classList.remove('hidden');
+                });
+
+                document.getElementById('splitBtn').addEventListener('click', () => {
+                    if (this.isPlaying) {
+                        const human = this.getHumanPlayer();
+                        if (human) this.splitPlayer(human);
+                    }
+                });
+
+                document.getElementById('ejectBtn').addEventListener('click', () => {
+                    if (this.isPlaying) {
+                        const human = this.getHumanPlayer();
+                        if (human) this.ejectMass(human);
+                    }
+                });
+            }
+
+            resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                this.width = window.innerWidth;
+                this.height = window.innerHeight;
+                this.canvas.width = this.width * dpr;
+                this.canvas.height = this.height * dpr;
+                this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            bindInputs() {
+                // Fare hareketi
+                window.addEventListener('mousemove', (e) => {
+                    this.mouse.x = e.clientX - this.width / 2;
+                    this.mouse.y = e.clientY - this.height / 2;
+                });
+
+                // Dokunmatik kontrol
+                this.canvas.addEventListener('touchstart', (e) => {
+                    if (!this.isPlaying) return;
+                    const t = e.touches[0];
+                    this.mouse.x = t.clientX - this.width / 2;
+                    this.mouse.y = t.clientY - this.height / 2;
+                }, { passive: true });
+
+                this.canvas.addEventListener('touchmove', (e) => {
+                    if (!this.isPlaying) return;
+                    e.preventDefault();
+                    const t = e.touches[0];
+                    this.mouse.x = t.clientX - this.width / 2;
+                    this.mouse.y = t.clientY - this.height / 2;
+                }, { passive: false });
+
+                // Klavye kısayolları (Space: Bölün, W: Kütle At)
+                window.addEventListener('keydown', (e) => {
+                    if (!this.isPlaying) return;
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        const human = this.getHumanPlayer();
+                        if (human) this.splitPlayer(human);
+                    } else if (e.code === 'KeyW') {
+                        const human = this.getHumanPlayer();
+                        if (human) this.ejectMass(human);
+                    }
+                });
+            }
+
+            setupDemoWorld() {
+                this.players = [];
+                this.pellets = [];
+                this.viruses = [];
+                this.ejectedMasses = [];
+
+                for (let i = 0; i < 420; i++) this.spawnPellet();
+                for (let i = 0; i < 18; i++) this.spawnVirus();
+                for (let i = 0; i < 20; i++) this.spawnBot(i);
+            }
+
+            startGame() {
+                this.sound.init();
+                const inputName = document.getElementById('playerNameInput').value.trim();
+                this.playerName = inputName || 'İsimsiz Hücre';
+
+                this.setupDemoWorld();
+
+                // İnsan Oyuncuyu Oluştur
+                const spawnPos = this.getSafeSpawnPosition(45);
+                const human = {
+                    id: 'human',
+                    name: this.playerName,
+                    isBot: false,
+                    skin: this.selectedSkin,
+                    targetX: spawnPos.x,
+                    targetY: spawnPos.y,
+                    cells: [
+                        this.createCell(spawnPos.x, spawnPos.y, 35)
+                    ]
+                };
+                this.players.push(human);
+
+                this.camera.x = spawnPos.x;
+                this.camera.y = spawnPos.y;
+                this.camera.zoom = 1;
+
+                this.stats = {
+                    maxMass: 35,
+                    eatenCells: 0,
+                    startTime: performance.now(),
+                    killerName: ''
+                };
+
+                this.isPlaying = true;
+                document.getElementById('startModal').classList.add('hidden');
+                document.getElementById('gameOverModal').classList.add('hidden');
+                document.getElementById('hudLayer').style.display = 'block';
+                this.updateHUD();
+            }
+
+            createCell(x, y, mass, vx = 0, vy = 0, mergeDelay = 0) {
+                return {
+                    x,
+                    y,
+                    mass,
+                    radius: this.massToRadius(mass),
+                    vx,
+                    vy,
+                    mergeTimer: mergeDelay
+                };
+            }
+
+            getSafeSpawnPosition(radius) {
+                for (let attempt = 0; attempt < 25; attempt++) {
+                    const x = 150 + Math.random() * (this.worldSize - 300);
+                    const y = 150 + Math.random() * (this.worldSize - 300);
+                    let safe = true;
+
+                    for (const p of this.players) {
+                        for (const c of p.cells) {
+                            if (Math.hypot(c.x - x, c.y - y) < c.radius + radius + 180) {
+                                safe = false;
+                                break;
+                            }
+                        }
+                        if (!safe) break;
+                    }
+                    if (safe) return { x, y };
+                }
+                return {
+                    x: 200 + Math.random() * (this.worldSize - 400),
+                    y: 200 + Math.random() * (this.worldSize - 400)
+                };
+            }
+
+            spawnPellet() {
+                this.pellets.push({
+                    x: 30 + Math.random() * (this.worldSize - 60),
+                    y: 30 + Math.random() * (this.worldSize - 60),
+                    radius: 6 + Math.random() * 2.5,
+                    mass: 1.5,
+                    color: PELLET_COLORS[Math.floor(Math.random() * PELLET_COLORS.length)]
+                });
+            }
+
+            spawnVirus(x = null, y = null, vx = 0, vy = 0) {
+                const pos = (x !== null && y !== null) ? { x, y } : this.getSafeSpawnPosition(65);
+                this.viruses.push({
+                    x: pos.x,
+                    y: pos.y,
+                    mass: 100,
+                    radius: this.massToRadius(100),
+                    fedCount: 0,
+                    vx,
+                    vy
+                });
+            }
+
+            spawnBot(index) {
+                const usedNames = new Set(this.players.map(p => p.name));
+                const available = BOT_NAMES.filter(n => !usedNames.has(n));
+                const name = available.length > 0
+                    ? available[Math.floor(Math.random() * available.length)]
+                    : `Bot_${index + 1}`;
+
+                const skin = SKINS[Math.floor(Math.random() * SKINS.length)];
+                const startMass = 28 + Math.random() * 85;
+                const pos = this.getSafeSpawnPosition(this.massToRadius(startMass));
+
+                // Farklı Yapay Zeka Kişilikleri: 'hunter' (avcı), 'cautious' (temkinli), 'balanced' (dengeli)
+                const personalities = ['hunter', 'cautious', 'balanced'];
+                const personality = personalities[index % personalities.length];
+
+                this.players.push({
+                    id: 'bot_' + Math.random().toString(36).slice(2, 8),
+                    name,
+                    isBot: true,
+                    personality,
+                    skin,
+                    targetX: pos.x,
+                    targetY: pos.y,
+                    aiTimer: 0,
+                    splitCooldown: 3 + Math.random() * 4,
+                    cells: [this.createCell(pos.x, pos.y, startMass)]
+                });
+            }
+
+            getHumanPlayer() {
+                return this.players.find(p => p.id === 'human');
+            }
+
+            getPlayerTotalMass(player) {
+                return player.cells.reduce((sum, c) => sum + c.mass, 0);
+            }
+
+            /* -----------------------------------------------------------------
+               BÖLÜNME (SPACE) VE KÜTLE ATMA (W) MEKANİKLERİ
+               ----------------------------------------------------------------- */
+            splitPlayer(player) {
+                if (player.cells.length >= this.maxCellsPerPlayer) return;
+
+                const newCells = [];
+                let didSplit = false;
+
+                // Mevcut hücreleri büyükten küçüğe sırala
+                const sorted = [...player.cells].sort((a, b) => b.mass - a.mass);
+
+                for (const cell of sorted) {
+                    if (player.cells.length + newCells.length < this.maxCellsPerPlayer && cell.mass >= this.minSplitMass) {
+                        const halfMass = cell.mass / 2;
+                        cell.mass = halfMass;
+                        cell.radius = this.massToRadius(halfMass);
+
+                        // Birleşme süresi kütleye bağlı (minimum 12 sn + kütleye orantılı)
+                        const mergeTime = 12 + halfMass * 0.045;
+                        cell.mergeTimer = mergeTime;
+
+                        // Hedef yön vektörü
+                        let dx = player.targetX - cell.x;
+                        let dy = player.targetY - cell.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 0.01) {
+                            dx /= dist;
+                            dy /= dist;
+                        } else {
+                            dx = 1;
+                            dy = 0;
+                        }
+
+                        const launchSpeed = 680 + Math.min(220, cell.radius * 3.2);
+                        const child = this.createCell(
+                            cell.x + dx * (cell.radius * 1.1),
+                            cell.y + dy * (cell.radius * 1.1),
+                            halfMass,
+                            dx * launchSpeed,
+                            dy * launchSpeed,
+                            mergeTime
+                        );
+                        newCells.push(child);
+                        didSplit = true;
+                    }
+                }
+
+                if (didSplit) {
+                    player.cells.push(...newCells);
+                    if (!player.isBot) this.sound.playSplit();
+                }
+            }
+
+            ejectMass(player) {
+                let ejected = false;
+                for (const cell of player.cells) {
+                    if (cell.mass >= this.minEjectMass) {
+                        cell.mass -= this.ejectMassAmount;
+                        cell.radius = this.massToRadius(cell.mass);
+
+                        let dx = player.targetX - cell.x;
+                        let dy = player.targetY - cell.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist > 0.01) {
+                            dx /= dist;
+                            dy /= dist;
+                        } else {
+                            dx = 1;
+                            dy = 0;
+                        }
+
+                        const speed = 640;
+                        this.ejectedMasses.push({
+                            x: cell.x + dx * (cell.radius + 10),
+                            y: cell.y + dy * (cell.radius + 10),
+                            mass: this.ejectMassAmount - 2,
+                            radius: this.massToRadius(this.ejectMassAmount - 2),
+                            color: player.skin.color,
+                            vx: dx * speed,
+                            vy: dy * speed
+                        });
+                        ejected = true;
+                    }
+                }
+                if (ejected && !player.isBot) {
+                    this.sound.playPop(340, 0.06, 0.07);
+                }
+            }
+
+            // Virüs büyük hücreyi patlattığında küçük parçalara ayır
+            explodeCellOnVirus(player, cell) {
+                const availableSlots = this.maxCellsPerPlayer - player.cells.length;
+                if (availableSlots <= 0) {
+                    cell.mass += 60;
+                    cell.radius = this.massToRadius(cell.mass);
+                    return;
+                }
+
+                const pieces = Math.min(availableSlots + 1, 10);
+                const pieceMass = Math.max(18, cell.mass / pieces);
+                const mergeTime = 14 + pieceMass * 0.04;
+
+                cell.mass = pieceMass;
+                cell.radius = this.massToRadius(pieceMass);
+                cell.mergeTimer = mergeTime;
+
+                for (let i = 1; i < pieces; i++) {
+                    const angle = (Math.PI * 2 * i) / (pieces - 1) + (Math.random() - 0.5) * 0.3;
+                    const speed = 420 + Math.random() * 220;
+                    player.cells.push(
+                        this.createCell(
+                            cell.x + Math.cos(angle) * 15,
+                            cell.y + Math.sin(angle) * 15,
+                            pieceMass,
+                            Math.cos(angle) * speed,
+                            Math.sin(angle) * speed,
+                            mergeTime
+                        )
+                    );
+                }
+
+                if (!player.isBot) this.sound.playVirusPop();
+            }
+
+            /* -----------------------------------------------------------------
+               YAPAY ZEKA BOT KARAR MEKANİZMASI
+               ----------------------------------------------------------------- */
+            updateBotAI(bot, dt) {
+                bot.aiTimer -= dt;
+                bot.splitCooldown = Math.max(0, bot.splitCooldown - dt);
+
+                if (bot.aiTimer > 0) return;
+                bot.aiTimer = 0.22 + Math.random() * 0.15;
+
+                // Botun ağırlık merkezi ve en büyük hücresi
+                let cx = 0, cy = 0, totalMass = 0, maxCell = bot.cells[0];
+                for (const c of bot.cells) {
+                    cx += c.x * c.mass;
+                    cy += c.y * c.mass;
+                    totalMass += c.mass;
+                    if (c.mass > maxCell.mass) maxCell = c;
+                }
+                cx /= totalMass;
+                cy /= totalMass;
+
+                let fleeX = 0, fleeY = 0, threatCount = 0;
+                let bestPrey = null, bestPreyScore = -Infinity;
+
+                // Diğer oyuncuları analiz et (Tehdit ve Av tespiti)
+                for (const other of this.players) {
+                    if (other.id === bot.id) continue;
+                    for (const oc of other.cells) {
+                        const dist = Math.hypot(oc.x - cx, oc.y - cy);
+                        if (dist > 750) continue;
+
+                        // Tehdit: Bizim en küçük hücremizden %15 büyükse kaç!
+                        if (oc.mass > maxCell.mass * 1.15) {
+                            const weight = (oc.mass / Math.max(1, dist)) * 1200;
+                            fleeX += ((cx - oc.x) / Math.max(1, dist)) * weight;
+                            fleeY += ((cy - oc.y) / Math.max(1, dist)) * weight;
+                            threatCount++;
+                        }
+                        // Av: Bizim en büyük hücremizin %78'inden küçükse kovala!
+                        else if (maxCell.mass > oc.mass * 1.25) {
+                            const aggressiveness = bot.personality === 'hunter' ? 1.6 : (bot.personality === 'cautious' ? 0.6 : 1.0);
+                            const score = (oc.mass * 12 * aggressiveness) - dist;
+                            if (score > bestPreyScore) {
+                                bestPreyScore = score;
+                                bestPrey = oc;
+                            }
+                        }
+                    }
+                }
+
+                // Virüslerden kaçınma (Eğer virüsten büyüksek)
+                for (const v of this.viruses) {
+                    if (maxCell.mass > v.mass * 1.2) {
+                        const dist = Math.hypot(v.x - cx, v.y - cy);
+                        if (dist < v.radius + maxCell.radius + 90) {
+                            fleeX += ((cx - v.x) / Math.max(1, dist)) * 900;
+                            fleeY += ((cy - v.y) / Math.max(1, dist)) * 900;
+                            threatCount++;
+                        }
+                    }
+                }
+
+                // 1. Öncelik: Tehdit varsa kaç
+                if (threatCount > 0) {
+                    bot.targetX = Math.max(80, Math.min(this.worldSize - 80, cx + fleeX));
+                    bot.targetY = Math.max(80, Math.min(this.worldSize - 80, cy + fleeY));
+                    return;
+                }
+
+                // 2. Öncelik: Uygun av varsa kovala ve gerekirse bölünerek yakala
+                if (bestPrey) {
+                    bot.targetX = bestPrey.x;
+                    bot.targetY = bestPrey.y;
+
+                    const distToPrey = Math.hypot(bestPrey.x - maxCell.x, bestPrey.y - maxCell.y);
+                    if (
+                        bot.personality !== 'cautious' &&
+                        bot.splitCooldown <= 0 &&
+                        bot.cells.length <= 2 &&
+                        maxCell.mass > bestPrey.mass * 2.6 &&
+                        distToPrey < 320 && distToPrey > 110
+                    ) {
+                        this.splitPlayer(bot);
+                        bot.splitCooldown = 7 + Math.random() * 5;
+                    }
+                    return;
+                }
+
+                // 3. Öncelik: En yakın besin kümesini veya atılmış kütleyi topla
+                let closestFood = null;
+                let minFoodDist = Infinity;
+
+                for (const em of this.ejectedMasses) {
+                    const d = Math.hypot(em.x - cx, em.y - cy);
+                    if (d < minFoodDist) {
+                        minFoodDist = d;
+                        closestFood = em;
+                    }
+                }
+
+                if (!closestFood) {
+                    for (let i = 0; i < this.pellets.length; i += 2) {
+                        const p = this.pellets[i];
+                        const d = Math.hypot(p.x - cx, p.y - cy);
+                        if (d < minFoodDist) {
+                            minFoodDist = d;
+                            closestFood = p;
+                        }
+                    }
+                }
+
+                if (closestFood) {
+                    bot.targetX = closestFood.x;
+                    bot.targetY = closestFood.y;
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               ANA FİZİK VE ÇARPIŞMA DÖNGÜSÜ (UPDATE)
+               ----------------------------------------------------------------- */
+            loop(timestamp) {
+                const dt = Math.min((timestamp - this.lastTime) / 1000, 0.05);
+                this.lastTime = timestamp;
+
+                this.update(dt);
+                this.render();
+
+                requestAnimationFrame((t) => this.loop(t));
+            }
+
+            update(dt) {
+                // Eksik yemleri ve botları tamamla
+                while (this.pellets.length < 440) this.spawnPellet();
+                while (this.viruses.length < 18) this.spawnVirus();
+                const botCount = this.players.filter(p => p.isBot).length;
+                if (botCount < 20) this.spawnBot(botCount);
+
+                // Fırlatılan kütlelerin (W) hareketi ve sürtünmesi
+                for (const em of this.ejectedMasses) {
+                    em.x += em.vx * dt;
+                    em.y += em.vy * dt;
+                    em.vx *= Math.pow(0.06, dt);
+                    em.vy *= Math.pow(0.06, dt);
+                    em.x = Math.max(em.radius, Math.min(this.worldSize - em.radius, em.x));
+                    em.y = Math.max(em.radius, Math.min(this.worldSize - em.radius, em.y));
+                }
+
+                // Virüslerin hareketi (W ile beslenip fırlatılan yeni virüsler)
+                for (const v of this.viruses) {
+                    if (Math.abs(v.vx) > 1 || Math.abs(v.vy) > 1) {
+                        v.x += v.vx * dt;
+                        v.y += v.vy * dt;
+                        v.vx *= Math.pow(0.05, dt);
+                        v.vy *= Math.pow(0.05, dt);
+                        v.x = Math.max(v.radius, Math.min(this.worldSize - v.radius, v.x));
+                        v.y = Math.max(v.radius, Math.min(this.worldSize - v.radius, v.y));
+                    }
+                }
+
+                // Oyuncuları Güncelle
+                for (const player of this.players) {
+                    if (player.isBot) {
+                        this.updateBotAI(player, dt);
+                    } else if (this.isPlaying) {
+                        // İnsan oyuncunun dünya koordinatındaki hedefi
+                        player.targetX = this.camera.x + this.mouse.x / this.camera.zoom;
+                        player.targetY = this.camera.y + this.mouse.y / this.camera.zoom;
+                    }
+
+                    // Hücre hareketi ve kütleye bağlı yavaşlama
+                    for (const cell of player.cells) {
+                        if (cell.mergeTimer > 0) cell.mergeTimer = Math.max(0, cell.mergeTimer - dt);
+
+                        // Çok büyük hücrelerde hafif doğal kütle kaybı (denge mekaniği)
+                        if (cell.mass > 180) {
+                            cell.mass -= cell.mass * 0.0018 * dt;
+                            cell.radius = this.massToRadius(cell.mass);
+                        }
+
+                        // Fırlatma hızını sönümle
+                        cell.x += cell.vx * dt;
+                        cell.y += cell.vy * dt;
+                        cell.vx *= Math.pow(0.04, dt);
+                        cell.vy *= Math.pow(0.04, dt);
+
+                        // Hedefe doğru fiziksel hareket (Büyüdükçe yavaşlar)
+                        const dx = player.targetX - cell.x;
+                        const dy = player.targetY - cell.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist > 2) {
+                            const maxSpeed = 310 * Math.pow(cell.mass / 35, -0.28);
+                            const speedFactor = Math.min(1, dist / 60);
+                            const moveSpeed = Math.max(65, maxSpeed) * speedFactor;
+
+                            cell.x += (dx / dist) * moveSpeed * dt;
+                            cell.y += (dy / dist) * moveSpeed * dt;
+                        }
+
+                        // Harita sınırları
+                        cell.x = Math.max(cell.radius, Math.min(this.worldSize - cell.radius, cell.x));
+                        cell.y = Math.max(cell.radius, Math.min(this.worldSize - cell.radius, cell.y));
+                    }
+
+                    // Aynı oyuncunun kendi hücreleri arasındaki itme ve birleşme (Merge) fiziği
+                    this.resolveSelfCells(player, dt);
+                }
+
+                // Yem, Fırlatılan Kütle, Virüs ve Rakip Yeme Çarpışmaları
+                this.handleInteractions();
+
+                // Kamerayı İnsan Oyuncuya (veya demo modunda lidere) yumuşakça kilitle
+                this.updateCamera(dt);
+
+                // HUD Güncellemesi (Saniyede ~8 kez DOM güncellemesi performans için idealdir)
+                this.hudTimer += dt;
+                if (this.hudTimer >= 0.12 && this.isPlaying) {
+                    this.hudTimer = 0;
+                    this.updateHUD();
+                }
+            }
+
+            resolveSelfCells(player, dt) {
+                const cells = player.cells;
+                for (let i = 0; i < cells.length; i++) {
+                    for (let j = i + 1; j < cells.length; j++) {
+                        const a = cells[i];
+                        const b = cells[j];
+                        const dx = b.x - a.x;
+                        const dy = b.y - a.y;
+                        const dist = Math.hypot(dx, dy);
+                        const minDist = a.radius + b.radius;
+
+                        if (dist < minDist) {
+                            // Süre dolduysa birleş!
+                            if (a.mergeTimer <= 0 && b.mergeTimer <= 0) {
+                                if (dist < Math.max(a.radius, b.radius) * 0.75) {
+                                    a.mass += b.mass;
+                                    a.radius = this.massToRadius(a.mass);
+                                    cells.splice(j, 1);
+                                    j--;
+                                    continue;
+                                }
+                            } else {
+                                // Henüz birleşme süresi dolmadıysa birbirini yumuşakça it
+                                const overlap = minDist - dist;
+                                const nx = dist > 0.01 ? dx / dist : 1;
+                                const ny = dist > 0.01 ? dy / dist : 0;
+                                const push = overlap * 0.5;
+                                a.x -= nx * push;
+                                a.y -= ny * push;
+                                b.x += nx * push;
+                                b.y += ny * push;
+                            }
+                        }
+                    }
+                }
+            }
+
+            handleInteractions() {
+                const human = this.getHumanPlayer();
+
+                // 1. Hücrelerin Yem (Pellet) Yemesi
+                for (const player of this.players) {
+                    for (const cell of player.cells) {
+                        for (let i = this.pellets.length - 1; i >= 0; i--) {
+                            const p = this.pellets[i];
+                            const dist = Math.hypot(cell.x - p.x, cell.y - p.y);
+                            if (dist < cell.radius) {
+                                cell.mass += p.mass;
+                                cell.radius = this.massToRadius(cell.mass);
+                                this.pellets.splice(i, 1);
+                                if (!player.isBot) this.sound.playPop(520 + Math.random() * 140, 0.04, 0.03);
+                            }
+                        }
+
+                        // 2. Hücrelerin Fırlatılmış Kütle (W) Yemesi
+                        for (let i = this.ejectedMasses.length - 1; i >= 0; i--) {
+                            const em = this.ejectedMasses[i];
+                            const dist = Math.hypot(cell.x - em.x, cell.y - em.y);
+                            if (dist < cell.radius - em.radius * 0.25) {
+                                cell.mass += em.mass;
+                                cell.radius = this.massToRadius(cell.mass);
+                                this.ejectedMasses.splice(i, 1);
+                                if (!player.isBot) this.sound.playPop(420, 0.06, 0.06);
+                            }
+                        }
+                    }
+                }
+
+                // 3. Fırlatılan Kütlelerin Virüsleri Beslemesi ve Çoğaltması
+                for (let i = this.ejectedMasses.length - 1; i >= 0; i--) {
+                    const em = this.ejectedMasses[i];
+                    for (const v of this.viruses) {
+                        const dist = Math.hypot(v.x - em.x, v.y - em.y);
+                        if (dist < v.radius) {
+                            this.ejectedMasses.splice(i, 1);
+                            v.fedCount++;
+                            v.mass += 12;
+                            v.radius = this.massToRadius(v.mass);
+
+                            // 7 kez beslenen virüs karşı yöne yeni bir virüs fırlatır!
+                            if (v.fedCount >= 7) {
+                                v.fedCount = 0;
+                                v.mass = 100;
+                                v.radius = this.massToRadius(100);
+
+                                const speed = Math.hypot(em.vx, em.vy);
+                                const dirX = speed > 0.1 ? em.vx / speed : 1;
+                                const dirY = speed > 0.1 ? em.vy / speed : 0;
+
+                                this.spawnVirus(
+                                    v.x + dirX * (v.radius + 15),
+                                    v.y + dirY * (v.radius + 15),
+                                    dirX * 620,
+                                    dirY * 620
+                                );
+                                this.sound.playSplit();
+                            }
+                            break;
+                        }
+                    }
+                }
+
+                // 4. Hücrelerin Virüse Çarpması
+                for (const player of this.players) {
+                    for (let cIdx = player.cells.length - 1; cIdx >= 0; cIdx--) {
+                        const cell = player.cells[cIdx];
+                        for (let vIdx = this.viruses.length - 1; vIdx >= 0; vIdx--) {
+                            const v = this.viruses[vIdx];
+                            // Virüsten %20 daha büyük hücre üzerine gelirse patlar!
+                            if (cell.mass > v.mass * 1.2) {
+                                const dist = Math.hypot(cell.x - v.x, cell.y - v.y);
+                                if (dist < cell.radius - v.radius * 0.2) {
+                                    this.viruses.splice(vIdx, 1);
+                                    this.explodeCellOnVirus(player, cell);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 5. Oyuncuların Birbirini Yemesi
+                for (let i = 0; i < this.players.length; i++) {
+                    const pA = this.players[i];
+                    for (let j = 0; j < this.players.length; j++) {
+                        if (i === j) continue;
+                        const pB = this.players[j];
+
+                        for (let cAIdx = pA.cells.length - 1; cAIdx >= 0; cAIdx--) {
+                            const cA = pA.cells[cAIdx];
+                            for (let cBIdx = pB.cells.length - 1; cBIdx >= 0; cBIdx--) {
+                                const cB = pB.cells[cBIdx];
+
+                                // cA, cB'den en az %18 büyükse ve merkezini kapsıyorsa yutar
+                                if (cA.mass > cB.mass * 1.18) {
+                                    const dist = Math.hypot(cA.x - cB.x, cA.y - cB.y);
+                                    if (dist < cA.radius - cB.radius * 0.35) {
+                                        cA.mass += cB.mass;
+                                        cA.radius = this.massToRadius(cA.mass);
+                                        pB.cells.splice(cBIdx, 1);
+
+                                        if (!pA.isBot) {
+                                            this.stats.eatenCells++;
+                                            this.sound.playEatCell();
+                                        }
+                                        if (!pB.isBot && pB.cells.length === 0) {
+                                            this.stats.killerName = pA.name;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Hücresi kalmayan oyuncuları temizle
+                for (let i = this.players.length - 1; i >= 0; i--) {
+                    if (this.players[i].cells.length === 0) {
+                        const dead = this.players[i];
+                        this.players.splice(i, 1);
+                        if (!dead.isBot && this.isPlaying) {
+                            this.triggerGameOver();
+                        }
+                    }
+                }
+
+                // İnsan oyuncunun rekor kütlesini güncelle
+                if (human && this.isPlaying) {
+                    const curMass = Math.floor(this.getPlayerTotalMass(human));
+                    if (curMass > this.stats.maxMass) {
+                        this.stats.maxMass = curMass;
+                    }
+                }
+            }
+
+            triggerGameOver() {
+                this.isPlaying = false;
+                this.sound.playVirusPop();
+
+                const elapsedSec = Math.floor((performance.now() - this.stats.startTime) / 1000);
+                const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+                const secs = String(elapsedSec % 60).padStart(2, '0');
+
+                document.getElementById('statMaxMass').textContent = this.stats.maxMass;
+                document.getElementById('statEaten').textContent = this.stats.eatenCells;
+                document.getElementById('statTime').textContent = `${mins}:${secs}`;
+                document.getElementById('killerText').innerHTML = this.stats.killerName
+                    ? `<strong>${this.stats.killerName}</strong> tarafından yutuldun!`
+                    : 'Hücrelerin tamamen yok oldu.';
+
+                document.getElementById('hudLayer').style.display = 'none';
+                document.getElementById('gameOverModal').classList.remove('hidden');
+            }
+
+            updateCamera(dt) {
+                let targetPlayer = this.getHumanPlayer();
+                if (!targetPlayer && this.players.length > 0) {
+                    // Demo modunda en büyük bota odaklan
+                    targetPlayer = [...this.players].sort((a, b) => this.getPlayerTotalMass(b) - this.getPlayerTotalMass(a))[0];
+                }
+
+                if (!targetPlayer || targetPlayer.cells.length === 0) return;
+
+                // Oyuncunun tüm hücrelerinin ağırlıklı merkezini hesapla
+                let sumX = 0, sumY = 0, totalMass = 0;
+                for (const c of targetPlayer.cells) {
+                    sumX += c.x * c.mass;
+                    sumY += c.y * c.mass;
+                    totalMass += c.mass;
+                }
+                const centerX = sumX / totalMass;
+                const centerY = sumY / totalMass;
+
+                // Hücre büyüdükçe ve bölündükçe dinamik uzaklaşma (Zoom Out)
+                const baseScale = Math.min(this.width, this.height) / 920;
+                const massZoom = Math.pow(Math.max(35, totalMass) / 35, -0.22);
+                const splitPenalty = Math.pow(targetPlayer.cells.length, -0.08);
+                const targetZoom = Math.max(0.28, Math.min(1.15, baseScale * massZoom * splitPenalty));
+
+                this.camera.x += (centerX - this.camera.x) * 7 * dt;
+                this.camera.y += (centerY - this.camera.y) * 7 * dt;
+                this.camera.zoom += (targetZoom - this.camera.zoom) * 4 * dt;
+            }
+
+            updateHUD() {
+                const human = this.getHumanPlayer();
+                if (human) {
+                    const mass = Math.floor(this.getPlayerTotalMass(human));
+                    document.getElementById('massDisplay').textContent = mass;
+                    document.getElementById('cellsDisplay').textContent = `${human.cells.length} / ${this.maxCellsPerPlayer}`;
+                }
+
+                // Top 10 Liderlik Tablosu
+                const ranked = this.players
+                    .map(p => ({
+                        id: p.id,
+                        name: p.name,
+                        mass: Math.floor(this.getPlayerTotalMass(p))
+                    }))
+                    .sort((a, b) => b.mass - a.mass);
+
+                const lbList = document.getElementById('leaderboardList');
+                lbList.innerHTML = '';
+
+                ranked.slice(0, 10).forEach((entry, idx) => {
+                    const li = document.createElement('li');
+                    if (entry.id === 'human') li.className = 'is-player';
+                    li.innerHTML = `
+                        <span class="lb-name">${idx + 1}. ${entry.name}</span>
+                        <span>${entry.mass}</span>
+                    `;
+                    lbList.appendChild(li);
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               RENDER (ÇİZİM) MOTORU
+               ----------------------------------------------------------------- */
+            render() {
+                const ctx = this.ctx;
+                const isDark = this.theme === 'dark';
+
+                // Arka Plan Rengi
+                ctx.fillStyle = isDark ? '#090d16' : '#f8fafc';
+                ctx.fillRect(0, 0, this.width, this.height);
+
+                ctx.save();
+                ctx.translate(this.width / 2, this.height / 2);
+                ctx.scale(this.camera.zoom, this.camera.zoom);
+                ctx.translate(-this.camera.x, -this.camera.y);
+
+                // Görünür Kamera Alanı (Culling için)
+                const halfW = (this.width / 2) / this.camera.zoom + 120;
+                const halfH = (this.height / 2) / this.camera.zoom + 120;
+                const viewLeft = this.camera.x - halfW;
+                const viewRight = this.camera.x + halfW;
+                const viewTop = this.camera.y - halfH;
+                const viewBottom = this.camera.y + halfH;
+
+                // 1. Izgara (Kareli Defter / Neon Grid) Çizimi
+                this.drawGrid(ctx, viewLeft, viewRight, viewTop, viewBottom, isDark);
+
+                // 2. Harita Sınırları
+                ctx.strokeStyle = isDark ? '#ef4444' : '#cbd5e1';
+                ctx.lineWidth = 10;
+                ctx.strokeRect(0, 0, this.worldSize, this.worldSize);
+
+                // 3. Yemler (Pellets)
+                for (const p of this.pellets) {
+                    if (p.x < viewLeft || p.x > viewRight || p.y < viewTop || p.y > viewBottom) continue;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+
+                // 4. Fırlatılan Kütleler (W)
+                for (const em of this.ejectedMasses) {
+                    if (em.x < viewLeft || em.x > viewRight || em.y < viewTop || em.y > viewBottom) continue;
+                    ctx.beginPath();
+                    ctx.arc(em.x, em.y, em.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = em.color;
+                    ctx.fill();
+                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+                    ctx.stroke();
+                }
+
+                // 5. Tüm Oyuncu Hücrelerini Kütlesine Göre Küçükten Büyüğe Sıralayarak Çiz
+                const allCells = [];
+                for (const p of this.players) {
+                    for (const c of p.cells) {
+                        if (c.x + c.radius < viewLeft || c.x - c.radius > viewRight || c.y + c.radius < viewTop || c.y - c.radius > viewBottom) continue;
+                        allCells.push({ player: p, cell: c });
+                    }
+                }
+                allCells.sort((a, b) => a.cell.mass - b.cell.mass);
+
+                // Küçük hücreler virüslerin altında, büyük hücreler üstünde görünsün diye iki katmanda çiz
+                for (const item of allCells) {
+                    if (item.cell.mass <= 115) this.drawPlayerCell(ctx, item.player, item.cell, isDark);
+                }
+
+                // 6. Dikenli Yeşil Virüsler
+                for (const v of this.viruses) {
+                    if (v.x + v.radius < viewLeft || v.x - v.radius > viewRight || v.y + v.radius < viewTop || v.y - v.radius > viewBottom) continue;
+                    this.drawVirus(ctx, v, isDark);
+                }
+
+                for (const item of allCells) {
+                    if (item.cell.mass > 115) this.drawPlayerCell(ctx, item.player, item.cell, isDark);
+                }
+
+                ctx.restore();
+
+                // 7. Mini Haritayı Güncelle
+                if (this.isPlaying) {
+                    this.renderMinimap();
+                }
+            }
+
+            drawGrid(ctx, left, right, top, bottom, isDark) {
+                const gridSize = 55;
+                const startX = Math.max(0, Math.floor(left / gridSize) * gridSize);
+                const endX = Math.min(this.worldSize, Math.ceil(right / gridSize) * gridSize);
+                const startY = Math.max(0, Math.floor(top / gridSize) * gridSize);
+                const endY = Math.min(this.worldSize, Math.ceil(bottom / gridSize) * gridSize);
+
+                ctx.beginPath();
+                ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(148, 163, 184, 0.25)';
+                ctx.lineWidth = 1;
+
+                for (let x = startX; x <= endX; x += gridSize) {
+                    ctx.moveTo(x, startY);
+                    ctx.lineTo(x, endY);
+                }
+                for (let y = startY; y <= endY; y += gridSize) {
+                    ctx.moveTo(startX, y);
+                    ctx.lineTo(endX, y);
+                }
+                ctx.stroke();
+            }
+
+            drawPlayerCell(ctx, player, cell, isDark) {
+                // Özel desenli hücre çizimi
+                drawCellSkin(
+                    ctx,
+                    cell.x,
+                    cell.y,
+                    cell.radius,
+                    player.skin.id,
+                    player.skin.color,
+                    player.skin.border
+                );
+
+                // Oyuncu İsmi ve Kütle Etiketi
+                const fontSize = Math.max(12, Math.min(48, cell.radius * 0.36));
+                ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                ctx.lineWidth = Math.max(2.5, fontSize * 0.14);
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+                ctx.strokeText(player.name, cell.x, cell.y);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(player.name, cell.x, cell.y);
+
+                // Yeterince büyükse altında kütlesini de göster
+                if (cell.radius > 28) {
+                    const subSize = Math.max(10, fontSize * 0.55);
+                    ctx.font = `700 ${subSize}px Inter, sans-serif`;
+                    const massText = Math.floor(cell.mass).toString();
+                    ctx.strokeText(massText, cell.x, cell.y + fontSize * 0.85);
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.fillText(massText, cell.x, cell.y + fontSize * 0.85);
+                }
+            }
+
+            drawVirus(ctx, v, isDark) {
+                const spikes = 22;
+                const outerR = v.radius;
+                const innerR = v.radius * 0.88;
+
+                ctx.save();
+                ctx.beginPath();
+                for (let i = 0; i < spikes * 2; i++) {
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const angle = (i * Math.PI) / spikes;
+                    const px = v.x + Math.cos(angle) * r;
+                    const py = v.y + Math.sin(angle) * r;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+
+                ctx.fillStyle = isDark ? 'rgba(34, 197, 94, 0.85)' : '#22c55e';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = isDark ? '#4ade80' : '#15803d';
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            renderMinimap() {
+                const mctx = this.mctx;
+                const size = 160;
+                const scale = size / this.worldSize;
+
+                mctx.clearRect(0, 0, size, size);
+
+                // Izgara çizgileri
+                mctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                mctx.lineWidth = 1;
+                for (let i = 1; i < 4; i++) {
+                    const p = (size / 4) * i;
+                    mctx.beginPath();
+                    mctx.moveTo(p, 0);
+                    mctx.lineTo(p, size);
+                    mctx.moveTo(0, p);
+                    mctx.lineTo(size, p);
+                    mctx.stroke();
+                }
+
+                // Virüsler (küçük yeşil noktalar)
+                mctx.fillStyle = 'rgba(34, 197, 94, 0.5)';
+                for (const v of this.viruses) {
+                    mctx.beginPath();
+                    mctx.arc(v.x * scale, v.y * scale, 2, 0, Math.PI * 2);
+                    mctx.fill();
+                }
+
+                // Lider ve Büyük Tehditler
+                const sorted = [...this.players].sort((a, b) => this.getPlayerTotalMass(b) - this.getPlayerTotalMass(a));
+                const leader = sorted[0];
+
+                for (const p of this.players) {
+                    if (p.id === 'human') continue;
+                    const isLeader = leader && p.id === leader.id;
+                    for (const c of p.cells) {
+                        if (c.mass < 70 && !isLeader) continue;
+                        mctx.beginPath();
+                        mctx.arc(c.x * scale, c.y * scale, Math.max(2.5, c.radius * scale), 0, Math.PI * 2);
+                        mctx.fillStyle = isLeader ? '#fbbf24' : 'rgba(239, 68, 68, 0.75)';
+                        mctx.fill();
+                    }
+                }
+
+                // İnsan Oyuncunun Konumu (Parlak Turkuaz/Beyaz)
+                const human = this.getHumanPlayer();
+                if (human) {
+                    for (const c of human.cells) {
+                        mctx.beginPath();
+                        mctx.arc(c.x * scale, c.y * scale, Math.max(3.5, c.radius * scale), 0, Math.PI * 2);
+                        mctx.fillStyle = '#34d399';
+                        mctx.fill();
+                        mctx.lineWidth = 1.5;
+                        mctx.strokeStyle = '#ffffff';
+                        mctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Sayfa yüklendiğinde oyunu başlat
+        window.onload = function () {
+            new AgarGame();
+        };
+    </script>
 </body>
 </html>
