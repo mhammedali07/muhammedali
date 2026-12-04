@@ -1,1275 +1,1491 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr" class="h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OYUN ARENA | Yeni Nesil Web Oyun Portalı</title>
-    <!-- Tailwind CSS -->
+    <title>GTS - Gübre Bayi Fatura ve Barkod Yönetim Sistemi v2.0</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron (Gaming Başlıklar) & Inter (Arayüz) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Orbitron', 'sans-serif'],
-                    },
                     colors: {
-                        arena: {
-                            dark: '#060813',
-                            card: '#0d1224',
-                            surface: '#131b36',
-                            cyan: '#00f3ff',
-                            pink: '#ff007f',
-                            purple: '#9d4edd',
-                            emerald: '#10b981',
-                            gold: '#fbbf24'
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
                         }
                     }
                 }
             }
         }
     </script>
-
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        /* =====================================================================
-           ÖZEL GAMING NEON STİLLERİ VE ANİMASYONLAR
-           ===================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         body {
-            background-color: #060813;
-            color: #f8fafc;
-            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
         }
-
-        /* Arka Plan Izgara ve Işıma Efektleri */
-        .cyber-grid-bg {
-            background-size: 48px 48px;
-            background-image: 
-                linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(157, 78, 221, 0.04) 1px, transparent 1px);
-        }
-
-        .neon-text-cyan {
-            text-shadow: 0 0 18px rgba(0, 243, 255, 0.55);
-        }
-
-        .neon-text-pink {
-            text-shadow: 0 0 18px rgba(255, 0, 127, 0.55);
-        }
-
-        .neon-border-glow {
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15), inset 0 0 15px rgba(0, 243, 255, 0.05);
-        }
-
-        .btn-neon-primary {
-            background: linear-gradient(135deg, #00f3ff 0%, #3b82f6 100%);
-            color: #040711;
-            box-shadow: 0 6px 24px rgba(0, 243, 255, 0.35);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-neon-primary:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 10px 32px rgba(0, 243, 255, 0.55);
-        }
-
-        .btn-neon-secondary {
-            background: rgba(19, 27, 54, 0.8);
-            border: 1px solid rgba(157, 78, 221, 0.5);
-            box-shadow: 0 4px 20px rgba(157, 78, 221, 0.15);
-            transition: all 0.25s ease;
-        }
-
-        .btn-neon-secondary:hover {
-            background: rgba(157, 78, 221, 0.2);
-            border-color: #c084fc;
-            transform: translateY(-2px);
-        }
-
-        /* Oyun Kartı Hover Efektleri */
-        .game-card {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(0, 243, 255, 0.5);
-            box-shadow: 0 18px 40px -10px rgba(0, 243, 255, 0.22);
-        }
-
-        .game-card:hover .card-artwork {
-            transform: scale(1.06);
-        }
-
-        .card-artwork {
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* Özel Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #060813;
+            background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 99px;
+            background: #cbd5e1;
+            border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #00f3ff;
-        }
-
-        /* Süzülme Animasyonu */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
+            background: #94a3b8;
         }
     </style>
 </head>
-<body class="cyber-grid-bg antialiased selection:bg-arena-cyan selection:text-arena-dark">
+<body class="h-full flex flex-col text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- =====================================================================
-         1. ÜST GEZİNME ÇUBUĞU (NAVBAR)
-         ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-arena-dark/85 backdrop-blur-xl border-b border-white/10">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-4">
-                
-                <!-- Marka Logosu -->
-                <a href="#" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-arena-cyan via-blue-500 to-arena-purple p-0.5 shadow-lg shadow-arena-cyan/25 group-hover:scale-105 transition-transform">
-                        <div class="w-full h-full bg-arena-dark rounded-[10px] flex items-center justify-center">
-                            <svg class="w-6 h-6 text-arena-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-                                <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
-                            </svg>
-                        </div>
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-emerald-600 text-white rounded-xl shadow-md shadow-emerald-200">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <span class="font-display font-black text-xl tracking-wider bg-gradient-to-r from-white via-arena-cyan to-purple-400 bg-clip-text text-transparent">
-                            OYUN ARENA
-                        </span>
-                        <span class="block text-[10px] font-semibold tracking-widest text-slate-400 uppercase -mt-1">
-                            Pro Gaming Portal
-                        </span>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-bold text-lg text-slate-900 leading-tight">GTS Gübre Bayi Sistemi</h1>
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-800 rounded-full">v2.0 Güncel</span>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Barkod, Stok & Çiftçi Satış Portalı</p>
                     </div>
-                </a>
+                </div>
 
-                <!-- Masaüstü Navigasyon Bağlantıları -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
-                    <a href="#oyunlar" class="hover:text-arena-cyan transition-colors flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-arena-cyan"></span> Oyunlar
-                    </a>
-                    <a href="#turnuvalar" class="hover:text-arena-pink transition-colors">Turnuvalar</a>
-                    <a href="#liderlik" class="hover:text-arena-gold transition-colors">Liderlik Tablosu</a>
+                <!-- Desktop Tab Links -->
+                <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                    <button type="button" onclick="switchTab('tab-sales')" id="nav-tab-sales" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Otomatik Satış
+                    </button>
+                    <button type="button" onclick="switchTab('tab-stock')" id="nav-tab-stock" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150">
+                        <i data-lucide="boxes" class="w-4 h-4"></i>
+                        Stok & GTS Barkod
+                    </button>
+                    <button type="button" onclick="switchTab('tab-history')" id="nav-tab-history" class="tab-btn flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Satış Geçmişi & Rapor
+                    </button>
                 </nav>
 
-                <!-- Canlı Arama Çubuğu -->
-                <div class="hidden md:flex items-center flex-1 max-w-xs lg:max-w-sm relative">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        placeholder="Oyun veya kategori ara..." 
-                        class="w-full bg-arena-surface/80 border border-white/10 focus:border-arena-cyan/70 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 outline-none transition-all"
-                    >
-                </div>
-
-                <!-- Sağ Taraf: Giriş Yap / Kayıt Ol veya Kullanıcı Profili -->
-                <div class="flex items-center gap-2.5 shrink-0" id="authHeaderContainer">
-                    <button onclick="openAuthModal('login')" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:text-white hover:bg-white/5 border border-white/10 transition-all cursor-pointer">
-                        Giriş Yap
+                <!-- Status Badge & Reset Actions -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="resetToDefaultData()" title="Örnek verileri yeniden yükler" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 transition-all">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        Örnek Stokları Yükle
                     </button>
-                    <button onclick="openAuthModal('register')" class="btn-neon-primary px-4 sm:px-5 py-2.5 rounded-xl text-sm font-display font-bold tracking-wide cursor-pointer">
-                        Kayıt Ol
-                    </button>
-                    <!-- Mobil Menü Butonu -->
-                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl bg-arena-surface border border-white/10 text-slate-200 hover:text-arena-cyan" aria-label="Menü">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        GTS Çevrimiçi
+                    </span>
                 </div>
             </div>
+        </div>
 
-            <!-- Mobil Açılır Menü & Arama -->
-            <div id="mobileMenuPanel" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-3">
-                <div class="relative md:hidden">
-                    <input 
-                        type="text" 
-                        id="mobileSearchInput" 
-                        placeholder="Oyun ara (örn: Kozmik, Hücre)..." 
-                        class="w-full bg-arena-surface border border-white/10 rounded-xl py-2.5 px-4 text-sm text-white placeholder-slate-400 outline-none focus:border-arena-cyan"
-                    >
-                </div>
-                <div class="flex flex-wrap gap-2 text-sm font-semibold">
-                    <a href="#oyunlar" class="px-3 py-2 rounded-lg bg-white/5 text-arena-cyan">Oyunlar</a>
-                    <a href="#turnuvalar" class="px-3 py-2 rounded-lg bg-white/5 text-slate-300">Turnuvalar</a>
-                    <a href="#liderlik" class="px-3 py-2 rounded-lg bg-white/5 text-slate-300">Liderlik Tablosu</a>
-                    <button onclick="openAuthModal('login')" class="sm:hidden px-3 py-2 rounded-lg bg-white/5 text-slate-300">Giriş Yap</button>
-                </div>
-            </div>
+        <!-- Mobile Navigation Bar -->
+        <div class="md:hidden flex border-t border-slate-200 bg-slate-50 px-2 py-1.5 justify-around">
+            <button type="button" onclick="switchTab('tab-sales')" id="mobile-tab-sales" class="tab-btn-mobile flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg">
+                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                Satış
+            </button>
+            <button type="button" onclick="switchTab('tab-stock')" id="mobile-tab-stock" class="tab-btn-mobile flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+                Stok
+            </button>
+            <button type="button" onclick="switchTab('tab-history')" id="mobile-tab-history" class="tab-btn-mobile flex flex-col items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                Geçmiş
+            </button>
         </div>
     </header>
 
-    <!-- =====================================================================
-         2. ETKİLEYİCİ HERO BÖLÜMÜ
-         ===================================================================== -->
-    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-white/10">
-        <!-- Animasyonlu Arka Plan Parçacık Canvası -->
-        <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
-        
-        <!-- Dekoratif Neon Işık Küreleri -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-arena-purple/25 rounded-full blur-[120px] pointer-events-none"></div>
-        <div class="absolute top-1/2 -right-24 w-96 h-96 bg-arena-cyan/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Sol Kolon: Slogan ve CTA Butonları -->
-                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    <!-- Canlı Çevrimiçi Oyuncu Rozeti -->
-                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-arena-surface/90 border border-arena-emerald/40 shadow-lg shadow-arena-emerald/10">
-                        <span class="relative flex h-2.5 w-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-arena-emerald opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-arena-emerald"></span>
-                        </span>
-                        <span class="text-xs sm:text-sm font-bold text-emerald-300 tracking-wide">
-                            CANLI: <span id="livePlayerCount" class="font-display text-white">14.892</span> Oyuncu Şu An Arenada!
-                        </span>
+        <!-- ========================================== -->
+        <!-- TAB 1: OTOMATİK SATIŞ & HIZLI BARKOD OKUTMA -->
+        <!-- ========================================== -->
+        <div id="tab-sales" class="tab-content space-y-6">
+            
+            <!-- Live Global Stats Panel -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
                     </div>
-
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
-                        <span class="text-white">Sınırları Zorla,</span><br>
-                        <span class="bg-gradient-to-r from-arena-cyan via-blue-400 to-arena-pink bg-clip-text text-transparent neon-text-cyan">
-                            Arenaya Hükmet!
-                        </span>
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        İndirme gerektirmeden tarayıcında anında aksiyona dal! Galaksinin derinliklerinde <strong class="text-arena-cyan">Kozmik Akıncı</strong> ile uzay filolarını yok et ya da <strong class="text-arena-emerald">Hücre Savaşı</strong> arenasında rakiplerini yutarak zirveye tırman.
-                    </p>
-
-                    <!-- CTA Butonları -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <button onclick="openGameModal('kozmik-akinci')" class="btn-neon-primary w-full sm:w-auto px-8 py-4 rounded-2xl font-display font-extrabold text-base tracking-wider flex items-center justify-center gap-3 cursor-pointer">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            HEMEN OYNA
-                        </button>
-                        <a href="#oyunlar" class="btn-neon-secondary w-full sm:w-auto px-8 py-4 rounded-2xl font-display font-bold text-base text-white tracking-wider flex items-center justify-center gap-2.5">
-                            <span>Oyunları Keşfet</span>
-                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </a>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Toplam Gübre Çeşidi</p>
+                        <h3 id="stat-total-varieties" class="text-xl font-bold text-slate-800">0</h3>
                     </div>
-
-                    <!-- Hızlı İstatistikler -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
-                        <div>
-                            <div class="font-display text-xl sm:text-2xl font-black text-white">50+</div>
-                            <div class="text-xs text-slate-400 font-medium">Ücretsiz Web Oyunu</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Mevcut Kalan Stok</p>
+                        <h3 id="stat-available-stock" class="text-xl font-bold text-emerald-600">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-xl">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500">Toplam Satılan Adet</p>
+                        <h3 id="stat-total-sold" class="text-xl font-bold text-amber-600">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-purple-50 text-purple-600 rounded-xl">
+                        <i data-lucide="pie-chart" class="w-6 h-6"></i>
+                    </div>
+                    <div class="w-full pr-2">
+                        <div class="flex justify-between items-center mb-1">
+                            <p class="text-xs font-medium text-slate-500">Stok Doluluk Oranı</p>
+                            <span id="stat-occupancy-percent" class="text-xs font-bold text-purple-600">0%</span>
                         </div>
-                        <div>
-                            <div class="font-display text-xl sm:text-2xl font-black text-arena-cyan">60 FPS</div>
-                            <div class="text-xs text-slate-400 font-medium">Gecikmesiz Performans</div>
-                        </div>
-                        <div>
-                            <div class="font-display text-xl sm:text-2xl font-black text-arena-gold">₺25.000</div>
-                            <div class="text-xs text-slate-400 font-medium">Aylık Ödül Havuzu</div>
+                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div id="stat-occupancy-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Sağ Kolon: Vitrin Öne Çıkan İkili Kart (Kozmik Akıncı & Hücre Savaşı) -->
-                <div class="lg:col-span-5 space-y-4 animate-float">
-                    <!-- Öne Çıkan 1: Kozmik Akıncı -->
-                    <div onclick="openGameModal('kozmik-akinci')" class="group cursor-pointer rounded-2xl bg-arena-card/90 border border-arena-cyan/40 p-4 flex items-center gap-4 neon-border-glow hover:border-arena-cyan transition-all">
-                        <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-indigo-950 via-purple-900 to-cyan-900 flex items-center justify-center shrink-0 border border-arena-cyan/30 relative overflow-hidden">
-                            <svg class="w-12 h-12 text-arena-cyan group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
-                                <path d="M32 8L44 44L32 38L20 44L32 8Z" fill="url(#shipGrad)" stroke="#00f3ff" stroke-width="2"/>
-                                <circle cx="32" cy="27" r="4" fill="#ffffff"/>
-                                <path d="M26 44L32 56L38 44" fill="#ff007f"/>
-                                <defs>
-                                    <linearGradient id="shipGrad" x1="32" y1="8" x2="32" y2="44" gradientUnits="userSpaceOnUse">
-                                        <stop stop-color="#00f3ff"/>
-                                        <stop offset="1" stop-color="#3b82f6"/>
-                                    </linearGradient>
-                                </defs>
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-arena-cyan/20 text-arena-cyan border border-arena-cyan/30">Editörün Seçimi</span>
-                                <span class="text-xs font-bold text-amber-400">★ 4.9</span>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white truncate group-hover:text-arena-cyan transition-colors">Kozmik Akıncı</h3>
-                            <p class="text-xs text-slate-400 truncate">Neon uzay arcade • Dalga savunması & lazerler</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-arena-cyan/15 text-arena-cyan flex items-center justify-center group-hover:bg-arena-cyan group-hover:text-arena-dark transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        </div>
-                    </div>
-
-                    <!-- Öne Çıkan 2: Hücre Savaşı - Agar.io -->
-                    <div onclick="openGameModal('hucre-savasi')" class="group cursor-pointer rounded-2xl bg-arena-card/90 border border-arena-emerald/40 p-4 flex items-center gap-4 shadow-lg shadow-arena-emerald/10 hover:border-arena-emerald transition-all">
-                        <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-950 via-teal-900 to-blue-950 flex items-center justify-center shrink-0 border border-arena-emerald/30 relative overflow-hidden">
-                            <svg class="w-14 h-14 group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
-                                <circle cx="30" cy="32" r="18" fill="#10b981" stroke="#34d399" stroke-width="2.5"/>
-                                <circle cx="48" cy="18" r="6" fill="#ec4899"/>
-                                <circle cx="14" cy="16" r="4" fill="#fbbf24"/>
-                                <circle cx="46" cy="48" r="5" fill="#38bdf8"/>
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase rounded bg-arena-emerald/20 text-emerald-300 border border-arena-emerald/30">Çok Oyunculu</span>
-                                <span class="text-xs font-bold text-amber-400">★ 4.8</span>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white truncate group-hover:text-emerald-400 transition-colors">Hücre Savaşı - Agar.io</h3>
-                            <p class="text-xs text-slate-400 truncate">Büyü, bölün, rakiplerini yut ve lider ol!</p>
-                        </div>
-                        <div class="w-10 h-10 rounded-xl bg-arena-emerald/15 text-emerald-400 flex items-center justify-center group-hover:bg-arena-emerald group-hover:text-arena-dark transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         3. ÖNE ÇIKAN OYUNLAR & KATEGORİ FİLTRELEME
-         ===================================================================== -->
-    <section id="oyunlar" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-                <span class="text-xs font-display font-bold uppercase tracking-widest text-arena-cyan">Popüler Kütüphane</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1">Öne Çıkan Oyunlar</h2>
             </div>
 
-            <!-- Kategori Filtre Butonları -->
-            <div class="flex flex-wrap gap-2" id="categoryFilters">
-                <button data-cat="Tümü" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-arena-cyan text-arena-dark shadow-lg shadow-arena-cyan/25 transition-all cursor-pointer">
-                    Tümü
-                </button>
-                <button data-cat="Aksiyon" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
-                    Aksiyon
-                </button>
-                <button data-cat="Çok Oyunculu" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
-                    Çok Oyunculu
-                </button>
-                <button data-cat="Strateji" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
-                    Strateji
-                </button>
-                <button data-cat="Arcade" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
-                    Arcade
-                </button>
-            </div>
-        </div>
-
-        <!-- Oyun Kartları Grid -->
-        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- JavaScript tarafından dinamik olarak doldurulur -->
-        </div>
-
-        <!-- Arama Sonucu Bulunamadı Mesajı -->
-        <div id="noGamesFound" class="hidden text-center py-16 bg-arena-card/60 rounded-3xl border border-white/10">
-            <div class="text-4xl mb-3">🎮</div>
-            <h3 class="font-display text-xl font-bold text-white">Aradığınız Kriterde Oyun Bulunamadı</h3>
-            <p class="text-slate-400 text-sm mt-1">Farklı bir anahtar kelime deneyebilir veya tüm kategorileri görüntüleyebilirsiniz.</p>
-            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-arena-cyan text-arena-dark font-bold text-sm cursor-pointer">
-                Filtreleri Temizle
-            </button>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         4. HAFTALIK TURNUVA & CANLI LİDERLİK TABLOSU
-         ===================================================================== -->
-    <section id="turnuvalar" class="py-16 bg-arena-card/40 border-y border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Sales Interactive Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 
-                <!-- Sol: Haftalık Büyük Turnuva Kartı -->
-                <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-arena-surface via-indigo-950/80 to-arena-card border border-arena-pink/40 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl">
-                    <div class="absolute -right-12 -top-12 w-48 h-48 bg-arena-pink/20 rounded-full blur-3xl pointer-events-none"></div>
+                <!-- Left Column: Farmer Selection & Barcode Reader -->
+                <div class="lg:col-span-5 space-y-6">
                     
-                    <div class="space-y-4 relative">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-arena-pink/20 border border-arena-pink/40 text-pink-300 text-xs font-extrabold uppercase tracking-wider">
-                            🔥 Haftalık Şampiyona
-                        </div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">
-                            Galaktik Arena Kupası #42
-                        </h2>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Bu hafta <strong class="text-arena-cyan">Kozmik Akıncı</strong> ve <strong class="text-emerald-400">Hücre Savaşı</strong> modlarında en yüksek toplam puana ulaşan ilk 10 oyuncuya özel rozet ve ödüller!
-                        </p>
-
-                        <!-- Geri Sayım Sayacı -->
-                        <div class="pt-2">
-                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Turnuva Bitişine Kalan Süre:</div>
-                            <div class="grid grid-cols-4 gap-2 text-center">
-                                <div class="bg-arena-dark/90 border border-white/10 rounded-xl p-2.5">
-                                    <div id="cdDays" class="font-display text-xl sm:text-2xl font-black text-arena-cyan">02</div>
-                                    <div class="text-[10px] text-slate-400 uppercase font-bold">Gün</div>
-                                </div>
-                                <div class="bg-arena-dark/90 border border-white/10 rounded-xl p-2.5">
-                                    <div id="cdHours" class="font-display text-xl sm:text-2xl font-black text-white">14</div>
-                                    <div class="text-[10px] text-slate-400 uppercase font-bold">Saat</div>
-                                </div>
-                                <div class="bg-arena-dark/90 border border-white/10 rounded-xl p-2.5">
-                                    <div id="cdMins" class="font-display text-xl sm:text-2xl font-black text-white">38</div>
-                                    <div class="text-[10px] text-slate-400 uppercase font-bold">Dakika</div>
-                                </div>
-                                <div class="bg-arena-dark/90 border border-white/10 rounded-xl p-2.5">
-                                    <div id="cdSecs" class="font-display text-xl sm:text-2xl font-black text-arena-pink">45</div>
-                                    <div class="text-[10px] text-slate-400 uppercase font-bold">Saniye</div>
-                                </div>
+                    <!-- Farmer / Customer Selection Box -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="user-check" class="w-5 h-5 text-emerald-600"></i>
+                                <h2 class="font-bold text-slate-800">Çiftçi / Müşteri Bilgisi</h2>
                             </div>
+                            <span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium" id="farmer-status-tag">Seçim Yapılmadı</span>
                         </div>
-                    </div>
-
-                    <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between gap-4">
+                        
                         <div>
-                            <div class="text-xs text-slate-400">Büyük Ödül</div>
-                            <div class="font-display text-xl font-black text-arena-gold">10.000 Arena Puanı</div>
-                        </div>
-                        <button onclick="joinTournament()" id="tournamentJoinBtn" class="btn-neon-primary px-5 py-3 rounded-xl font-display font-bold text-xs sm:text-sm tracking-wider cursor-pointer">
-                            TURNUVAYA KATIL
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Sağ: Canlı Liderlik Tablosu -->
-                <div id="liderlik" class="lg:col-span-7 rounded-3xl bg-arena-card border border-white/10 p-6 sm:p-8 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                            <div>
-                                <span class="text-xs font-display font-bold uppercase tracking-widest text-arena-gold">Gerçek Zamanlı Sıralama</span>
-                                <h3 class="font-display text-2xl font-black text-white">Canlı Liderlik Tablosu</h3>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Çiftçi Adı Soyadı / Unvanı</label>
+                            <div class="relative">
+                                <input type="text" id="farmer-input" list="farmers-list" placeholder="Çiftçi adı yazın veya listeden seçin..." 
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition-all"
+                                    oninput="this.value = toTrUppercase(this.value); handleFarmerChange();">
+                                <datalist id="farmers-list"></datalist>
+                                <div class="absolute right-3 top-2.5 text-slate-400 pointer-events-none">
+                                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                                </div>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300">
-                                Sezon 8 • Türkiye Sunucusu
-                            </span>
-                        </div>
-
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                                        <th class="py-3 px-3">Sıra</th>
-                                        <th class="py-3 px-3">Oyuncu</th>
-                                        <th class="py-3 px-3 hidden sm:table-cell">Favori Oyun</th>
-                                        <th class="py-3 px-3 text-right">Arena Skoru</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="leaderboardTableBody" class="divide-y divide-white/5 text-sm">
-                                    <!-- JS ile doldurulacak -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                        <span>Sıralamalar her 30 saniyede bir otomatik güncellenir.</span>
-                        <button onclick="openAuthModal('register')" class="text-arena-cyan font-bold hover:underline cursor-pointer">
-                            Sıralamaya Girmek İçin Kayıt Ol →
-                        </button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- =====================================================================
-         5. MODERN FOOTER
-         ===================================================================== -->
-    <footer class="bg-arena-dark border-t border-white/10 pt-14 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-                <div class="md:col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-arena-cyan to-arena-purple flex items-center justify-center font-display font-black text-arena-dark">
-                            OA
-                        </div>
-                        <span class="font-display font-black text-xl tracking-wider text-white">OYUN ARENA</span>
-                    </div>
-                    <p class="text-slate-400 text-sm max-w-md leading-relaxed">
-                        Türkiye'nin en hızlı tarayıcı tabanlı rekabetçi oyun platformu. Kurulum yapmadan arkadaşlarınla yarış, turnuvalara katıl ve efsaneler arasına adını yazdır.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Hızlı Erişim</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><a href="#oyunlar" class="hover:text-arena-cyan transition-colors">Popüler Oyunlar</a></li>
-                        <li><a href="#turnuvalar" class="hover:text-arena-cyan transition-colors">Haftalık Turnuva</a></li>
-                        <li><a href="#liderlik" class="hover:text-arena-cyan transition-colors">Liderlik Tablosu</a></li>
-                        <li><button onclick="openAuthModal('login')" class="hover:text-arena-cyan transition-colors cursor-pointer">Oyuncu Girişi</button></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Popüler Arenalar</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li><button onclick="openGameModal('kozmik-akinci')" class="hover:text-arena-cyan transition-colors cursor-pointer">Kozmik Akıncı</button></li>
-                        <li><button onclick="openGameModal('hucre-savasi')" class="hover:text-arena-emerald transition-colors cursor-pointer">Hücre Savaşı - Agar.io</button></li>
-                        <li><button onclick="openGameModal('siber-yaris')" class="hover:text-arena-pink transition-colors cursor-pointer">Neon Siber Yarış</button></li>
-                        <li><button onclick="openGameModal('kale-savunmasi')" class="hover:text-arena-gold transition-colors cursor-pointer">Galaksi Savunması</button></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 OYUN ARENA. Tüm hakları saklıdır.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#" class="hover:text-slate-300 transition-colors">Kullanım Koşulları</a>
-                    <a href="#" class="hover:text-slate-300 transition-colors">Gizlilik Politikası</a>
-                    <a href="#" class="hover:text-slate-300 transition-colors">Destek</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =====================================================================
-         6. OYUN ÖNİZLEME / BAŞLATMA MODALI
-         ===================================================================== -->
-    <div id="gamePreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div class="bg-arena-card border border-arena-cyan/40 rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl shadow-arena-cyan/20 transform transition-all">
-            <!-- Üst Görsel Alan -->
-            <div id="modalArtHeader" class="h-48 relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 to-indigo-950">
-                <div id="modalArtContent" class="w-full h-full flex items-center justify-center"></div>
-                <button onclick="closeGameModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-arena-pink flex items-center justify-center transition-colors cursor-pointer" aria-label="Kapat">
-                    ✕
-                </button>
-                <span id="modalCategoryBadge" class="absolute bottom-4 left-6 px-3 py-1 rounded-lg text-xs font-extrabold uppercase bg-arena-dark/90 text-arena-cyan border border-arena-cyan/40">
-                    Kategori
-                </span>
-            </div>
-
-            <!-- Oyun Detayları -->
-            <div class="p-6 sm:p-8 space-y-5">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h3 id="modalGameTitle" class="font-display text-2xl font-black text-white">Oyun Adı</h3>
-                        <p id="modalGameStats" class="text-xs text-slate-400 mt-1">★ 4.9 • 3.420 Aktif Oyuncu</p>
-                    </div>
-                </div>
-
-                <p id="modalGameDesc" class="text-sm text-slate-300 leading-relaxed">
-                    Oyun açıklaması burada yer alır.
-                </p>
-
-                <div class="bg-arena-surface/80 rounded-2xl p-4 border border-white/10">
-                    <div class="text-xs font-bold text-arena-cyan uppercase tracking-wider mb-1.5">Kontroller & İpuçları</div>
-                    <p id="modalGameControls" class="text-xs text-slate-300 leading-relaxed"></p>
-                </div>
-
-                <!-- Simüle Edilen Oyun Başlatma Alanı -->
-                <div id="gameLaunchStatus" class="hidden rounded-2xl bg-arena-emerald/15 border border-arena-emerald/40 p-4 text-center">
-                    <div class="font-display font-bold text-sm text-emerald-300 animate-pulse">
-                        🚀 Arena Sunucusuna Bağlanılıyor...
-                    </div>
-                    <p class="text-xs text-slate-300 mt-1">Oyun oturumunuz hazırlandı! İyi eğlenceler.</p>
-                </div>
-
-                <div class="flex items-center gap-3 pt-2">
-                    <button onclick="launchSelectedGame()" id="modalLaunchBtn" class="btn-neon-primary flex-1 py-3.5 rounded-xl font-display font-extrabold text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        ARENAYA GİR (HEMEN OYNA)
-                    </button>
-                    <button onclick="closeGameModal()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-sm border border-white/10 transition-colors cursor-pointer">
-                        Kapat
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         7. İNTERAKTİF GİRİŞ YAP / KAYIT OL MODALI
-         ===================================================================== -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div class="bg-arena-card border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-arena-pink text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-                ✕
-            </button>
-
-            <div class="text-center mb-6">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-arena-cyan to-arena-purple text-arena-dark font-display font-black text-lg mb-3">
-                    OA
-                </div>
-                <h3 class="font-display text-2xl font-black text-white">OYUN ARENA HESABI</h3>
-                <p class="text-xs text-slate-400 mt-1">Skorlarını kaydet, turnuvalara katıl ve rozetler kazan!</p>
-            </div>
-
-            <!-- Sekme Geçiş Butonları -->
-            <div class="grid grid-cols-2 gap-2 p-1.5 bg-arena-dark rounded-2xl border border-white/10 mb-6">
-                <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-sm font-bold transition-all bg-arena-surface text-arena-cyan shadow cursor-pointer">
-                    Giriş Yap
-                </button>
-                <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
-                    Kayıt Ol
-                </button>
-            </div>
-
-            <!-- Hata / Bilgi Mesajı -->
-            <div id="authErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-semibold"></div>
-
-            <!-- Giriş Yap Formu -->
-            <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Kullanıcı Adı veya E-Posta</label>
-                    <input type="text" id="loginUsername" required placeholder="Örn: KaptanVega" class="w-full bg-arena-dark border border-white/15 focus:border-arena-cyan rounded-xl px-4 py-3 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Şifre</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-arena-dark border border-white/15 focus:border-arena-cyan rounded-xl px-4 py-3 text-sm text-white outline-none">
-                </div>
-                <button type="submit" class="btn-neon-primary w-full py-3.5 rounded-xl font-display font-bold text-sm tracking-wider cursor-pointer mt-2">
-                    GİRİŞ YAP
-                </button>
-            </form>
-
-            <!-- Kayıt Ol Formu -->
-            <form id="registerForm" onsubmit="handleAuthSubmit(event, 'register')" class="hidden space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Oyuncu Takma Adı</label>
-                    <input type="text" id="regUsername" required minlength="3" maxlength="16" placeholder="Arenada görünecek adın" class="w-full bg-arena-dark border border-white/15 focus:border-arena-cyan rounded-xl px-4 py-3 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">E-Posta Adresi</label>
-                    <input type="email" id="regEmail" required placeholder="oyuncu@oyunarena.com" class="w-full bg-arena-dark border border-white/15 focus:border-arena-cyan rounded-xl px-4 py-3 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Şifre (En az 6 karakter)</label>
-                    <input type="password" id="regPassword" required minlength="6" placeholder="••••••••" class="w-full bg-arena-dark border border-white/15 focus:border-arena-cyan rounded-xl px-4 py-3 text-sm text-white outline-none">
-                </div>
-                <button type="submit" class="btn-neon-primary w-full py-3.5 rounded-xl font-display font-bold text-sm tracking-wider cursor-pointer mt-2">
-                    HESAP OLUŞTUR VE KATIL
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Bildirim Toast Kutusu -->
-    <div id="portalToast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-arena-surface border border-arena-cyan/60 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
-        <span class="text-arena-cyan text-lg">⚡</span>
-        <span id="portalToastText">Bildirim mesajı</span>
-    </div>
-
-    <script>
-        /**
-         * =====================================================================
-         * OYUN ARENA PORTALI - VERİ VE ETKİLEŞİM MANTIĞI
-         * =====================================================================
-         */
-
-        // 1. VİTRİN OYUN VERİTABANI (Kozmik Akıncı & Hücre Savaşı dahil 8 zengin oyun)
-        const GAMES_DATA = [
-            {
-                id: 'kozmik-akinci',
-                title: 'Kozmik Akıncı',
-                category: 'Arcade',
-                rating: '4.9',
-                players: '4.280',
-                badge: 'Öne Çıkan',
-                badgeColor: 'bg-arena-cyan/20 text-arena-cyan border-arena-cyan/40',
-                gradient: 'from-indigo-950 via-purple-900 to-cyan-950',
-                description: 'Derin uzayın neon sektörlerinde asteroit yağmurlarından kaç, düşman avcı dronlarını yok et ve plazma kalkanı ile üçlü lazer güçlendirmelerini toplayarak dalgaları aş!',
-                controls: 'WASD / Yön Tuşları veya Fare/Dokunmatik ile gemiyi yönet. Lazerler otomatik ateşlenir. Kombo çarpanını korumak için kristalleri kaçırma!',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <circle cx="20" cy="25" r="2" fill="#00f3ff" opacity="0.8"/>
-                        <circle cx="82" cy="20" r="1.5" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="78" cy="75" r="2.5" fill="#ff007f" opacity="0.7"/>
-                        <path d="M50 14L68 68L50 58L32 68L50 14Z" fill="#0ea5e9" stroke="#00f3ff" stroke-width="3"/>
-                        <path d="M50 14L59 63L50 58V14Z" fill="#38bdf8"/>
-                        <circle cx="50" cy="42" r="6" fill="#060813" stroke="#00f3ff" stroke-width="2"/>
-                        <path d="M41 68L50 86L59 68" fill="#ff007f"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'hucre-savasi',
-                title: 'Hücre Savaşı - Agar.io',
-                category: 'Çok Oyunculu',
-                rating: '4.8',
-                players: '6.140',
-                badge: 'Popüler',
-                badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-                gradient: 'from-emerald-950 via-teal-900 to-slate-900',
-                description: 'Küçük bir hücre olarak arenaya gir, renkli besinleri ve kendinden küçük rakipleri yutarak devasa boyutlara ulaş. Bölünme taktiğiyle rakiplerini gafil avla!',
-                controls: 'Fare / Dokunmatik ile yön ver. SPACE tuşu ile ikiye bölünerek ileri atıl, W tuşu ile kütle fırlat ve yeşil virüsleri çoğalt.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <circle cx="46" cy="52" r="26" fill="#10b981" stroke="#34d399" stroke-width="3"/>
-                        <circle cx="38" cy="45" r="5" fill="#ffffff" opacity="0.25"/>
-                        <circle cx="76" cy="28" r="10" fill="#ec4899" stroke="#f472b6" stroke-width="2"/>
-                        <circle cx="20" cy="24" r="6" fill="#fbbf24"/>
-                        <circle cx="78" cy="74" r="8" fill="#3b82f6"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'siber-yaris',
-                title: 'Neon Siber Yarış',
-                category: 'Aksiyon',
-                rating: '4.7',
-                players: '1.920',
-                badge: 'Yeni',
-                badgeColor: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
-                gradient: 'from-fuchsia-950 via-purple-950 to-slate-900',
-                description: 'Gece yarısı neon otoyollarında yüksek hızlı siber araçlarla trafiği yar, nitro patlamalarıyla rakiplerini geride bırak ve rekor mesafeye ulaş.',
-                controls: 'Sağ / Sol Yön Tuşları ile şerit değiştir, Yukarı Ok veya SPACE ile Nitro takviyesini ateşle.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <rect x="28" y="20" width="44" height="60" rx="12" fill="#1e1b4b" stroke="#ff007f" stroke-width="3"/>
-                        <rect x="35" y="32" width="30" height="16" rx="4" fill="#00f3ff" opacity="0.8"/>
-                        <rect x="33" y="72" width="10" height="5" rx="2" fill="#ff007f"/>
-                        <rect x="57" y="72" width="10" height="5" rx="2" fill="#ff007f"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'kale-savunmasi',
-                title: 'Galaksi Savunması',
-                category: 'Strateji',
-                rating: '4.8',
-                players: '1.450',
-                badge: 'Taktik',
-                badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-                gradient: 'from-amber-950 via-orange-950 to-slate-900',
-                description: 'Uzay üssüne yaklaşan istilacı filoları durdurmak için lazer kuleleri, plazma topları ve yavaşlatıcı manyetik alanlar inşa et.',
-                controls: 'Fare ile stratejik noktalara savunma kuleleri yerleştir ve kazandığın enerjiyle kule seviyelerini yükselt.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <polygon points="50,16 80,34 80,66 50,84 20,66 20,34" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
-                        <circle cx="50" cy="50" r="14" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
-                        <line x1="50" y1="16" x2="50" y2="36" stroke="#fbbf24" stroke-width="3"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'blok-ustasi',
-                title: 'Kuantum Bloklar',
-                category: 'Arcade',
-                rating: '4.6',
-                players: '980',
-                badge: 'Klasik',
-                badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-                gradient: 'from-violet-950 via-indigo-950 to-slate-900',
-                description: 'Hızlanan neon blokları kusursuz hizalayarak satırları temizle, zincirleme kombolar yap ve küresel skor tablosunda zirveye çık.',
-                controls: 'Sol/Sağ oklar ile hareket ettir, Yukarı ok ile döndür, Boşluk tuşu ile anında yerleştir.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <rect x="24" y="24" width="22" height="22" rx="4" fill="#00f3ff"/>
-                        <rect x="50" y="24" width="22" height="22" rx="4" fill="#9d4edd"/>
-                        <rect x="24" y="50" width="22" height="22" rx="4" fill="#9d4edd"/>
-                        <rect x="50" y="50" width="22" height="22" rx="4" fill="#ff007f"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'tank-arenasi',
-                title: 'Çelik Fırtına Arena',
-                category: 'Çok Oyunculu',
-                rating: '4.7',
-                players: '2.110',
-                badge: 'PvP',
-                badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
-                gradient: 'from-rose-950 via-slate-900 to-zinc-950',
-                description: 'Labirent arenada zırhlı mini tankını yönet, duvarlardan seken mermilerle rakiplerini alt et ve güç sandıklarını ele geçir.',
-                controls: 'WASD ile tankı sür, Fare ile namluyu çevir ve Sol Tık ile ateş et.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <rect x="26" y="34" width="48" height="36" rx="8" fill="#334155" stroke="#f43f5e" stroke-width="3"/>
-                        <circle cx="50" cy="52" r="12" fill="#f43f5e"/>
-                        <rect x="46" y="16" width="8" height="28" rx="3" fill="#cbd5e1"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'golge-ninjasi',
-                title: 'Siber Gölge Ninjası',
-                category: 'Aksiyon',
-                rating: '4.9',
-                players: '1.760',
-                badge: 'Hızlı',
-                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-                gradient: 'from-cyan-950 via-slate-900 to-indigo-950',
-                description: 'Gökdelenlerin çatılarında lazer tuzaklarının üzerinden atla, siber samurayları kılıcınla etkisiz hale getir ve tapınağa ulaş.',
-                controls: 'W / Yukarı Ok ile çift zıplama yap, Sağ Tık veya X tuşu ile enerji kılıcı saldırısı gerçekleştir.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <circle cx="50" cy="48" r="24" fill="#0f172a" stroke="#00f3ff" stroke-width="3"/>
-                        <path d="M34 45H66L62 53H38L34 45Z" fill="#00f3ff"/>
-                        <line x1="20" y1="78" x2="80" y2="22" stroke="#ff007f" stroke-width="3" stroke-linecap="round"/>
-                    </svg>
-                `
-            },
-            {
-                id: 'yildiz-imparatorlugu',
-                title: 'Yıldız İmparatorluğu',
-                category: 'Strateji',
-                rating: '4.6',
-                players: '840',
-                badge: 'Zeka',
-                badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
-                gradient: 'from-blue-950 via-indigo-950 to-purple-950',
-                description: 'Tarafsız gezegenleri fethet, filolarını stratejik rotalardan yönlendir ve tüm yıldız sistemini tek bayrak altında birleştir.',
-                controls: 'Kendi gezegeninden hedef gezegene fare ile sürükleyip bırakarak filo gönder.',
-                svg: `
-                    <svg class="w-24 h-24 card-artwork" viewBox="0 0 100 100" fill="none">
-                        <circle cx="50" cy="50" r="22" fill="#3b82f6" stroke="#93c5fd" stroke-width="2.5"/>
-                        <ellipse cx="50" cy="50" rx="38" ry="12" transform="rotate(-22 50 50)" stroke="#00f3ff" stroke-width="2.5"/>
-                        <circle cx="78" cy="36" r="5" fill="#fbbf24"/>
-                    </svg>
-                `
-            }
-        ];
-
-        // 2. CANLI LİDERLİK TABLOSU VERİLERİ
-        const LEADERBOARD_DATA = [
-            { rank: 1, name: 'AnadoluKaplanı_TR', game: 'Hücre Savaşı - Agar.io', score: '48.920', badge: '👑' },
-            { rank: 2, name: 'KaptanVega', game: 'Kozmik Akıncı', score: '42.150', badge: '🥈' },
-            { rank: 3, name: 'NovaYıldızı', game: 'Kozmik Akıncı', score: '37.840', badge: '🥉' },
-            { rank: 4, name: 'BoğazınEfendisi', game: 'Hücre Savaşı - Agar.io', score: '31.400', badge: '⚡' },
-            { rank: 5, name: 'SiberGölge', game: 'Neon Siber Yarış', score: '28.690', badge: '🔥' },
-            { rank: 6, name: 'OrionAvcısı', game: 'Galaksi Savunması', score: '24.310', badge: '⭐' }
-        ];
-
-        let activeCategory = 'Tümü';
-        let searchQuery = '';
-        let currentModalGame = null;
-        let currentUser = null;
-
-        // =====================================================================
-        // SAYFA YÜKLENDİĞİNDE BAŞLATMA
-        // =====================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            renderGames();
-            renderLeaderboard();
-            initHeroParticles();
-            startLiveCounters();
-            checkSavedUser();
-            bindSearchAndFilters();
-        });
-
-        function showToast(message) {
-            const toast = document.getElementById('portalToast');
-            document.getElementById('portalToastText').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        // =====================================================================
-        // OYUN KARTLARINI RENDER ETME & FİLTRELEME
-        // =====================================================================
-        function renderGames() {
-            const grid = document.getElementById('gamesGrid');
-            const emptyState = document.getElementById('noGamesFound');
-            grid.innerHTML = '';
-
-            const filtered = GAMES_DATA.filter(game => {
-                const matchesCat = activeCategory === 'Tümü' || game.category === activeCategory;
-                const q = searchQuery.toLowerCase().trim();
-                const matchesSearch = !q || 
-                    game.title.toLowerCase().includes(q) || 
-                    game.category.toLowerCase().includes(q) ||
-                    game.description.toLowerCase().includes(q);
-                return matchesCat && matchesSearch;
-            });
-
-            if (filtered.length === 0) {
-                emptyState.classList.remove('hidden');
-                return;
-            }
-            emptyState.classList.add('hidden');
-
-            filtered.forEach(game => {
-                const card = document.createElement('div');
-                card.className = 'game-card group bg-arena-card border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer';
-                card.onclick = () => openGameModal(game.id);
-
-                card.innerHTML = `
-                    <div>
-                        <!-- Kapak İllüstrasyonu -->
-                        <div class="h-44 bg-gradient-to-br ${game.gradient} relative flex items-center justify-center overflow-hidden border-b border-white/10">
-                            ${game.svg}
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase border ${game.badgeColor}">
-                                ${game.badge}
-                            </span>
-                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg text-xs font-bold bg-black/50 backdrop-blur-md text-amber-400">
-                                ★ ${game.rating}
-                            </span>
-                        </div>
-
-                        <!-- Kart İçeriği -->
-                        <div class="p-5">
-                            <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
-                                <span class="font-bold text-arena-cyan">${game.category}</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                    ${game.players} Oyuncu
-                                </span>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white group-hover:text-arena-cyan transition-colors">
-                                ${game.title}
-                            </h3>
-                            <p class="text-xs text-slate-400 mt-2 line-clamp-2 leading-relaxed">
-                                ${game.description}
+                            <p class="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+                                <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+                                Barkod okutmaya başlamadan önce çiftçi seçilmesi zorunludur.
                             </p>
                         </div>
                     </div>
 
-                    <div class="px-5 pb-5 pt-1">
-                        <button class="w-full py-2.5 rounded-xl bg-white/5 group-hover:bg-arena-cyan group-hover:text-arena-dark font-display font-bold text-xs tracking-wider text-white border border-white/10 group-hover:border-arena-cyan transition-all flex items-center justify-center gap-2 cursor-pointer">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            HEMEN OYNA
+                    <!-- Fast Barcode Reader Input Box -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-2xl shadow-md space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="scan-line" class="w-5 h-5 text-emerald-400 animate-pulse"></i>
+                                <h2 class="font-bold">Hızlı GTS Barkod Okuyucu</h2>
+                            </div>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">SERİ OKUMA</span>
+                        </div>
+
+                        <form id="barcode-form" onsubmit="handleBarcodeScan(event)" class="space-y-3">
+                            <div>
+                                <label for="barcode-scanner-input" class="block text-xs text-slate-300 mb-1">GTS Barkod No / Karekod</label>
+                                <div class="relative">
+                                    <input type="text" id="barcode-scanner-input" autocomplete="off" placeholder="Barkodu okutun veya yazın..." 
+                                        class="w-full pl-10 pr-4 py-3 bg-slate-800/90 border border-slate-700 rounded-xl text-emerald-400 font-mono text-sm tracking-wider focus:ring-2 focus:ring-emerald-400 focus:outline-none transition-all placeholder:text-slate-500"
+                                        oninput="this.value = toTrUppercase(this.value);">
+                                    <i data-lucide="barcode" class="w-5 h-5 text-slate-500 absolute left-3 top-3.5"></i>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-emerald-900/30 flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                Sepete Ekle (ENTER)
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Cart View & Complete Sale Action -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col h-full min-h-[480px]">
+                        
+                        <!-- Cart Header -->
+                        <div class="p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50 rounded-t-2xl">
+                            <div class="flex items-center gap-2">
+                                <div class="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-bold text-slate-800">Çiftçi Geçici Sepeti</h2>
+                                    <p class="text-xs text-slate-500" id="current-cart-farmer-label">Seçili Çiftçi: <span class="font-semibold text-slate-700">Seçilmedi</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copyCartToClipboard()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg shadow-sm flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5 text-slate-500"></i>
+                                    Sepeti Kopyala
+                                </button>
+                                <button type="button" onclick="clearCurrentCart()" class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 rounded-lg flex items-center gap-1 transition-all">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    Temizle
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cart Items Container -->
+                        <div class="p-5 flex-1 overflow-y-auto max-h-[380px]" id="cart-items-container">
+                            <!-- Dynamic Cart Items -->
+                        </div>
+
+                        <!-- Cart Footer -->
+                        <div class="p-5 border-t border-slate-100 bg-slate-50/80 rounded-b-2xl flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Sepetteki Ürün Adedi</p>
+                                <p class="text-xl font-bold text-slate-900" id="cart-total-count">0 Adet</p>
+                            </div>
+                            <button type="button" onclick="completeSale()" id="btn-complete-sale" disabled 
+                                class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-md shadow-emerald-200 flex items-center gap-2 transition-all">
+                                <i data-lucide="check-check" class="w-5 h-5"></i>
+                                SATIŞI TAMAMLA / STOKTAN DÜŞ
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: STOK & GTS BARKOD YÖNETİMİ         -->
+        <!-- ========================================== -->
+        <div id="tab-stock" class="tab-content hidden space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Batch Stock Entry Form -->
+                <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i data-lucide="package-plus" class="w-5 h-5 text-emerald-600"></i>
+                        <h2 class="font-bold text-slate-800">Toplu GTS Stok & Barkod Ekle</h2>
+                    </div>
+
+                    <form id="add-stock-form" onsubmit="handleAddStock(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Ürün Grubu / Gübre Adı</label>
+                            <input type="text" id="stock-product-name" list="existing-products-list" placeholder="Örn: ÜRE %46, NİTRAT %26, DAP 18-46-0" required
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition-all"
+                                oninput="this.value = toTrUppercase(this.value);">
+                            <datalist id="existing-products-list"></datalist>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-xs font-semibold text-slate-600">GTS Barkod Listesi (Alt alta, virgüllü veya boşluklu)</label>
+                                <span class="text-[10px] text-slate-400">Maks: 1000 Adet/Ürün</span>
+                            </div>
+                            <textarea id="stock-barcodes-textarea" rows="6" placeholder="GTS Barkodlarını buraya yapıştırın veya yazın..." required
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition-all"
+                                oninput="this.value = toTrUppercase(this.value);"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Stoklara Ekle
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Stock Actions & Live Search -->
+                <div class="lg:col-span-7 space-y-4 flex flex-col justify-between">
+                    <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-bold">Depo Stok Veri Aktarımı & Dışa Aktar</h3>
+                            <p class="text-xs text-emerald-100 max-w-md">Depoda bulunan tüm satılmamış (STOKTA / Yeşil) barkodları tek tıkla kopyalayabilir veya metin dosyası olarak indirebilirsiniz.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                            <button type="button" onclick="copyAllAvailableBarcodes()" class="px-3.5 py-2 bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="copy-check" class="w-4 h-4 text-emerald-600"></i>
+                                Barkodları Kopyala
+                            </button>
+                            <button type="button" onclick="exportStockToCSV()" class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl border border-emerald-500 shadow-md flex items-center justify-center gap-2 transition-all">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                CSV / Excel İndir
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Bar -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center gap-3">
+                        <div class="relative w-full flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                            <input type="text" id="stock-search-input" placeholder="Ürün adı veya GTS Barkod No ile canlı ara..." 
+                                class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                                oninput="renderStockCards()">
+                        </div>
+
+                        <!-- Status Filter -->
+                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+                            <button type="button" onclick="setStockStatusFilter('ALL')" id="stock-filter-all" class="stock-status-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-all bg-white text-slate-800 shadow-sm">
+                                Tümü
+                            </button>
+                            <button type="button" onclick="setStockStatusFilter('STOKTA')" id="stock-filter-stokta" class="stock-status-btn px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 transition-all">
+                                Stokta
+                            </button>
+                            <button type="button" onclick="setStockStatusFilter('SATILDI')" id="stock-filter-satildi" class="stock-status-btn px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 transition-all">
+                                Satıldı
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Stock Cards List -->
+            <div id="stock-cards-grid" class="grid grid-cols-1 gap-4">
+                <!-- Dynamic Stock Cards -->
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: SATIŞ GEÇMİŞİ & GÜNLÜK FATURA RAPORU-->
+        <!-- ========================================== -->
+        <div id="tab-history" class="tab-content hidden space-y-6">
+            
+            <!-- History Filter & Summary Controls -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
+                        <i data-lucide="filter" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800">Satış Geçmişi Filtreleme</h2>
+                        <p class="text-xs text-slate-500">Tarihe veya Çiftçiye Göre Raporlama</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Date Quick Filters -->
+                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button type="button" onclick="setHistoryFilter('all')" id="filter-all" class="history-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all">
+                            Tüm Zamanlar
+                        </button>
+                        <button type="button" onclick="setHistoryFilter('today')" id="filter-today" class="history-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all">
+                            Bugün
+                        </button>
+                        <button type="button" onclick="setHistoryFilter('week')" id="filter-week" class="history-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all">
+                            Son 7 Gün
                         </button>
                     </div>
-                `;
-                grid.appendChild(card);
-            });
+
+                    <!-- Farmer Search -->
+                    <div class="relative">
+                        <input type="text" id="history-farmer-search" placeholder="Çiftçi adı ile ara..." 
+                            class="pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                            oninput="renderSalesHistory()">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Sales Container -->
+            <div id="history-sales-list" class="space-y-4">
+                <!-- Dynamic Sales Cards -->
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* ==========================================================================
+           1. CORE DATA STRUCTURE & CONSTANTS
+           ========================================================================== */
+        const MAX_PRODUCT_CAPACITY = 1000;
+
+        // Turkish character uppercasing helper
+        function toTrUppercase(str) {
+            if (!str) return '';
+            return str.replace(/i/g, 'İ').replace(/ı/g, 'I').toUpperCase();
         }
 
-        function bindSearchAndFilters() {
-            // Kategori butonları
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.cat-btn').forEach(b => {
-                        b.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
-                    });
-                    btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-arena-cyan text-arena-dark shadow-lg shadow-arena-cyan/25 transition-all cursor-pointer';
-                    activeCategory = btn.dataset.cat;
-                    renderGames();
+        // Comprehensive Default Gübre Stock Dataset
+        const defaultStocks = [
+            {
+                id: 'prod_ure46',
+                name: 'ÜRE %46 GÜBRE (40 KG)',
+                capacity: 1000,
+                barcodes: [
+                    { code: 'GTS8690001112201', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690001112202', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690001112203', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690001112204', status: 'SATILDI', farmerName: 'MUSTAFA YILMAZ', date: new Date(Date.now() - 3600000 * 2).toISOString() },
+                    { code: 'GTS8690001112205', status: 'SATILDI', farmerName: 'MUSTAFA YILMAZ', date: new Date(Date.now() - 3600000 * 2).toISOString() }
+                ]
+            },
+            {
+                id: 'prod_can26',
+                name: 'CAN %26 NİTRAT GÜBRE (50 KG)',
+                capacity: 1000,
+                barcodes: [
+                    { code: 'GTS8690002223301', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690002223302', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690002223303', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690002223304', status: 'STOKTA', farmerName: null, date: null }
+                ]
+            },
+            {
+                id: 'prod_dap1846',
+                name: 'DAP 18.46.0 GÜBRE (50 KG)',
+                capacity: 1000,
+                barcodes: [
+                    { code: 'GTS8690003334401', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690003334402', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690003334403', status: 'SATILDI', farmerName: 'AHMET KAYA', date: new Date(Date.now() - 86400000 * 1).toISOString() },
+                    { code: 'GTS8690003334404', status: 'SATILDI', farmerName: 'AHMET KAYA', date: new Date(Date.now() - 86400000 * 1).toISOString() }
+                ]
+            },
+            {
+                id: 'prod_npk151515',
+                name: 'NPK 15.15.15 TABAN GÜBRESİ (50 KG)',
+                capacity: 1000,
+                barcodes: [
+                    { code: 'GTS8690004445501', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690004445502', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690004445503', status: 'STOKTA', farmerName: null, date: null }
+                ]
+            },
+            {
+                id: 'prod_potas21',
+                name: 'POTASYUM SÜLFAT %50 (25 KG)',
+                capacity: 1000,
+                barcodes: [
+                    { code: 'GTS8690005556601', status: 'STOKTA', farmerName: null, date: null },
+                    { code: 'GTS8690005556602', status: 'STOKTA', farmerName: null, date: null }
+                ]
+            }
+        ];
+
+        const defaultSales = [
+            {
+                id: 'sale_101',
+                farmerName: 'MUSTAFA YILMAZ',
+                date: new Date(Date.now() - 3600000 * 2).toISOString(),
+                items: [
+                    { barcode: 'GTS8690001112204', productName: 'ÜRE %46 GÜBRE (40 KG)', productId: 'prod_ure46' },
+                    { barcode: 'GTS8690001112205', productName: 'ÜRE %46 GÜBRE (40 KG)', productId: 'prod_ure46' }
+                ]
+            },
+            {
+                id: 'sale_102',
+                farmerName: 'AHMET KAYA',
+                date: new Date(Date.now() - 86400000 * 1).toISOString(),
+                items: [
+                    { barcode: 'GTS8690003334403', productName: 'DAP 18.46.0 GÜBRE (50 KG)', productId: 'prod_dap1846' },
+                    { barcode: 'GTS8690003334404', productName: 'DAP 18.46.0 GÜBRE (50 KG)', productId: 'prod_dap1846' }
+                ]
+            }
+        ];
+
+        // Central State
+        let state = {
+            stocks: JSON.parse(localStorage.getItem('gts_stocks')) || defaultStocks,
+            cart: JSON.parse(localStorage.getItem('gts_cart')) || [],
+            sales: JSON.parse(localStorage.getItem('gts_sales')) || defaultSales,
+            selectedFarmer: localStorage.getItem('gts_selectedFarmer') || '',
+            historyFilter: 'all',
+            stockStatusFilter: 'ALL',
+            activeTab: 'tab-sales'
+        };
+
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            saveState();
+            switchTab('tab-sales');
+            renderAll();
+            
+            // Set Farmer Input if previously persisted
+            const farmerInput = document.getElementById('farmer-input');
+            if (farmerInput && state.selectedFarmer) {
+                farmerInput.value = state.selectedFarmer;
+                handleFarmerChange();
+            }
+        });
+
+        // Sync State to LocalStorage
+        function saveState() {
+            try {
+                localStorage.setItem('gts_stocks', JSON.stringify(state.stocks));
+                localStorage.setItem('gts_cart', JSON.stringify(state.cart));
+                localStorage.setItem('gts_sales', JSON.stringify(state.sales));
+                localStorage.setItem('gts_selectedFarmer', state.selectedFarmer);
+            } catch (err) {
+                console.error('LocalStorage error:', err);
+            }
+        }
+
+        // Reset system back to rich sample data
+        function resetToDefaultData() {
+            if (confirm('Tüm mevcut stoklar ve satış geçmişi sıfırlanıp hazır örnek veriler yüklenecektir. Onaylıyor musunuz?')) {
+                state.stocks = JSON.parse(JSON.stringify(defaultStocks));
+                state.sales = JSON.parse(JSON.stringify(defaultSales));
+                state.cart = [];
+                state.selectedFarmer = '';
+                saveState();
+                
+                const farmerInput = document.getElementById('farmer-input');
+                if (farmerInput) farmerInput.value = '';
+
+                renderAll();
+                showToast('Örnek stoklar ve satış verileri başarıyla yüklendi!', 'success');
+            }
+        }
+
+        /* ==========================================================================
+           2. TOAST NOTIFICATION SYSTEM
+           ========================================================================== */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            
+            let bgBg = 'bg-white';
+            let borderColor = 'border-slate-200';
+            let textColor = 'text-slate-800';
+            let iconName = 'info';
+            let iconColor = 'text-blue-500';
+
+            if (type === 'success') {
+                bgBg = 'bg-emerald-50';
+                borderColor = 'border-emerald-200';
+                textColor = 'text-emerald-900';
+                iconName = 'check-circle-2';
+                iconColor = 'text-emerald-600';
+            } else if (type === 'error') {
+                bgBg = 'bg-rose-50';
+                borderColor = 'border-rose-200';
+                textColor = 'text-rose-900';
+                iconName = 'alert-circle';
+                iconColor = 'text-rose-600';
+            } else if (type === 'warning') {
+                bgBg = 'bg-amber-50';
+                borderColor = 'border-amber-200';
+                textColor = 'text-amber-900';
+                iconName = 'alert-triangle';
+                iconColor = 'text-amber-600';
+            }
+
+            toast.className = `${bgBg} ${borderColor} ${textColor} border p-4 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-5 h-5 ${iconColor} shrink-0"></i>
+                <span class="text-xs font-semibold leading-relaxed">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        /* ==========================================================================
+           3. TAB NAVIGATION CONTROLLER
+           ========================================================================== */
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            const navTabs = ['sales', 'stock', 'history'];
+            navTabs.forEach(tab => {
+                const navBtn = document.getElementById(`nav-tab-${tab}`);
+                const mobileBtn = document.getElementById(`mobile-tab-${tab}`);
+                
+                if (`tab-${tab}` === tabId) {
+                    navBtn?.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
+                    navBtn?.classList.remove('text-slate-600', 'hover:text-slate-900');
+                    
+                    mobileBtn?.classList.add('bg-emerald-100', 'text-emerald-800');
+                    mobileBtn?.classList.remove('text-slate-600');
+                } else {
+                    navBtn?.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
+                    navBtn?.classList.add('text-slate-600', 'hover:text-slate-900');
+
+                    mobileBtn?.classList.remove('bg-emerald-100', 'text-emerald-800');
+                    mobileBtn?.classList.add('text-slate-600');
+                }
+            });
+
+            if (tabId === 'tab-sales') {
+                setTimeout(() => document.getElementById('barcode-scanner-input')?.focus(), 100);
+            }
+
+            renderAll();
+        }
+
+        /* ==========================================================================
+           4. RENDERERS
+           ========================================================================== */
+        function renderAll() {
+            renderStats();
+            renderFarmerOptions();
+            renderCart();
+            renderStockCards();
+            renderSalesHistory();
+            lucide.createIcons();
+        }
+
+        function renderStats() {
+            let totalVarieties = state.stocks.length;
+            let totalAvailable = 0;
+            let totalSold = 0;
+
+            state.stocks.forEach(p => {
+                p.barcodes.forEach(b => {
+                    if (b.status === 'SATILDI') totalSold++;
+                    else totalAvailable++;
                 });
             });
 
-            // Masaüstü & Mobil arama
-            const handleSearch = (e) => {
-                searchQuery = e.target.value;
-                renderGames();
-            };
-            document.getElementById('searchInput').addEventListener('input', handleSearch);
-            document.getElementById('mobileSearchInput').addEventListener('input', handleSearch);
+            const totalCapacity = totalVarieties * MAX_PRODUCT_CAPACITY;
+            const occupancy = totalCapacity > 0 ? Math.round(((totalAvailable + totalSold) / totalCapacity) * 100) : 0;
 
-            // Mobil menü aç/kapa
-            document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-                document.getElementById('mobileMenuPanel').classList.toggle('hidden');
-            });
+            const totalVarEl = document.getElementById('stat-total-varieties');
+            const availStockEl = document.getElementById('stat-available-stock');
+            const totalSoldEl = document.getElementById('stat-total-sold');
+            const occPercentEl = document.getElementById('stat-occupancy-percent');
+            const occBarEl = document.getElementById('stat-occupancy-bar');
+
+            if (totalVarEl) totalVarEl.innerText = totalVarieties;
+            if (availStockEl) availStockEl.innerText = totalAvailable + ' Adet';
+            if (totalSoldEl) totalSoldEl.innerText = totalSold + ' Adet';
+            if (occPercentEl) occPercentEl.innerText = occupancy + '%';
+            if (occBarEl) occBarEl.style.width = occupancy + '%';
         }
 
-        function resetFilters() {
-            activeCategory = 'Tümü';
-            searchQuery = '';
-            document.getElementById('searchInput').value = '';
-            document.getElementById('mobileSearchInput').value = '';
-            document.querySelectorAll('.cat-btn').forEach((b, i) => {
-                if (i === 0) {
-                    b.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-arena-cyan text-arena-dark shadow-lg shadow-arena-cyan/25 transition-all cursor-pointer';
+        function renderFarmerOptions() {
+            const datalist = document.getElementById('farmers-list');
+            const prodDatalist = document.getElementById('existing-products-list');
+
+            if (datalist) {
+                datalist.innerHTML = '';
+                const farmersSet = new Set(['MUSTAFA YILMAZ', 'AHMET KAYA', 'MEHMET ÖZTÜRK', 'HÜSEYİN DEMİR']);
+                state.sales.forEach(s => farmersSet.add(s.farmerName));
+                if (state.selectedFarmer) farmersSet.add(state.selectedFarmer);
+
+                farmersSet.forEach(farmer => {
+                    if (farmer) {
+                        const opt = document.createElement('option');
+                        opt.value = farmer;
+                        datalist.appendChild(opt);
+                    }
+                });
+            }
+
+            if (prodDatalist) {
+                prodDatalist.innerHTML = '';
+                state.stocks.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.name;
+                    prodDatalist.appendChild(opt);
+                });
+            }
+        }
+
+        /* ==========================================================================
+           5. TAB 1: OTOMATİK SATIŞ & SEPET MANTIĞI
+           ========================================================================== */
+        function handleFarmerChange() {
+            const input = document.getElementById('farmer-input');
+            const tag = document.getElementById('farmer-status-tag');
+            const val = toTrUppercase(input ? input.value.trim() : '');
+            state.selectedFarmer = val;
+            saveState();
+
+            if (tag) {
+                if (val) {
+                    tag.innerText = 'Seçildi';
+                    tag.className = 'text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full';
                 } else {
-                    b.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-arena-surface text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer';
+                    tag.innerText = 'Seçim Yapılmadı';
+                    tag.className = 'text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium';
                 }
-            });
-            renderGames();
+            }
+
+            renderCart();
         }
 
-        // =====================================================================
-        // OYUN ÖNİZLEME / BAŞLATMA MODALI
-        // =====================================================================
-        function openGameModal(gameId) {
-            const game = GAMES_DATA.find(g => g.id === gameId);
-            if (!game) return;
-            currentModalGame = game;
+        function handleBarcodeScan(e) {
+            e.preventDefault();
+            const input = document.getElementById('barcode-scanner-input');
+            const barcode = toTrUppercase(input ? input.value.trim() : '');
 
-            document.getElementById('modalGameTitle').textContent = game.title;
-            document.getElementById('modalCategoryBadge').textContent = game.category;
-            document.getElementById('modalGameStats').textContent = `★ ${game.rating} Puan • ${game.players} Aktif Oyuncu`;
-            document.getElementById('modalGameDesc').textContent = game.description;
-            document.getElementById('modalGameControls').textContent = game.controls;
-            document.getElementById('modalArtContent').innerHTML = game.svg;
-
-            const artHeader = document.getElementById('modalArtHeader');
-            artHeader.className = `h-48 relative flex items-center justify-center overflow-hidden bg-gradient-to-br ${game.gradient}`;
-
-            document.getElementById('gameLaunchStatus').classList.add('hidden');
-            document.getElementById('modalLaunchBtn').disabled = false;
-
-            const modal = document.getElementById('gamePreviewModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeGameModal() {
-            const modal = document.getElementById('gamePreviewModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function launchSelectedGame() {
-            if (!currentModalGame) return;
-            const statusBox = document.getElementById('gameLaunchStatus');
-            statusBox.classList.remove('hidden');
-            showToast(`${currentModalGame.title} arenası başlatılıyor!`);
-        }
-
-        // =====================================================================
-        // LİDERLİK TABLOSU VE TURNUVA KATILIMI
-        // =====================================================================
-        function renderLeaderboard() {
-            const tbody = document.getElementById('leaderboardTableBody');
-            tbody.innerHTML = '';
-
-            LEADERBOARD_DATA.forEach(row => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-white/[0.03] transition-colors';
-                const rankStyle = row.rank === 1 ? 'text-arena-gold font-black' :
-                                  row.rank === 2 ? 'text-slate-200 font-bold' :
-                                  row.rank === 3 ? 'text-amber-500 font-bold' : 'text-slate-400 font-semibold';
-
-                tr.innerHTML = `
-                    <td class="py-3.5 px-3 font-display ${rankStyle}">#${row.rank}</td>
-                    <td class="py-3.5 px-3 font-bold text-white flex items-center gap-2">
-                        <span>${row.badge}</span>
-                        <span>${row.name}</span>
-                    </td>
-                    <td class="py-3.5 px-3 text-slate-400 hidden sm:table-cell">${row.game}</td>
-                    <td class="py-3.5 px-3 text-right font-display font-bold text-arena-cyan">${row.score}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function joinTournament() {
-            if (!currentUser) {
-                showToast('Turnuvaya katılmak için önce giriş yapmalısın!');
-                openAuthModal('login');
+            // Rule 1: Must select farmer first
+            if (!state.selectedFarmer) {
+                showToast('Lütfen önce satış yapılacak çiftçiyi seçin!', 'warning');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
                 return;
             }
-            const btn = document.getElementById('tournamentJoinBtn');
-            btn.textContent = '✓ KAYIT ALINDI';
-            btn.classList.remove('btn-neon-primary');
-            btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'border', 'border-emerald-500/40');
-            showToast(`Tebrikler ${currentUser.username}, Galaktik Arena Kupası'na katıldın!`);
-        }
 
-        // =====================================================================
-        // GİRİŞ YAP / KAYIT OL MODAL & KULLANICI PROFİLİ YÖNETİMİ
-        // =====================================================================
-        function openAuthModal(tab = 'login') {
-            switchAuthTab(tab);
-            document.getElementById('authErrorBox').classList.add('hidden');
-            const modal = document.getElementById('authModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeAuthModal() {
-            const modal = document.getElementById('authModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function switchAuthTab(tab) {
-            const loginForm = document.getElementById('loginForm');
-            const regForm = document.getElementById('registerForm');
-            const tabLogin = document.getElementById('tabLoginBtn');
-            const tabReg = document.getElementById('tabRegisterBtn');
-            document.getElementById('authErrorBox').classList.add('hidden');
-
-            if (tab === 'login') {
-                loginForm.classList.remove('hidden');
-                regForm.classList.add('hidden');
-                tabLogin.className = 'py-2.5 rounded-xl text-sm font-bold transition-all bg-arena-surface text-arena-cyan shadow cursor-pointer';
-                tabReg.className = 'py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
-            } else {
-                loginForm.classList.add('hidden');
-                regForm.classList.remove('hidden');
-                tabReg.className = 'py-2.5 rounded-xl text-sm font-bold transition-all bg-arena-surface text-arena-cyan shadow cursor-pointer';
-                tabLogin.className = 'py-2.5 rounded-xl text-sm font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+            if (!barcode) {
+                showToast('Lütfen okutulan GTS barkodunu kontrol edin!', 'warning');
+                if (input) input.focus();
+                return;
             }
-        }
 
-        function handleAuthSubmit(e, type) {
-            e.preventDefault();
-            const errBox = document.getElementById('authErrorBox');
-            errBox.classList.add('hidden');
+            // Rule 2: Check if barcode exists and is available in stock
+            let foundProduct = null;
+            let foundBarcodeObj = null;
 
-            let username = '';
-            if (type === 'login') {
-                username = document.getElementById('loginUsername').value.trim();
-                const pass = document.getElementById('loginPassword').value;
-                if (username.length < 3 || pass.length < 4) {
-                    errBox.textContent = 'Lütfen geçerli bir kullanıcı adı ve şifre girin.';
-                    errBox.classList.remove('hidden');
-                    return;
-                }
-            } else {
-                username = document.getElementById('regUsername').value.trim();
-                const email = document.getElementById('regEmail').value.trim();
-                const pass = document.getElementById('regPassword').value;
-                if (username.length < 3 || !email.includes('@') || pass.length < 6) {
-                    errBox.textContent = 'Lütfen tüm alanları kurallara uygun şekilde doldurun.';
-                    errBox.classList.remove('hidden');
-                    return;
+            for (const prod of state.stocks) {
+                const bObj = prod.barcodes.find(b => b.code === barcode);
+                if (bObj) {
+                    foundProduct = prod;
+                    foundBarcodeObj = bObj;
+                    break;
                 }
             }
 
-            currentUser = {
-                username: username,
-                level: type === 'register' ? 1 : 14,
-                points: type === 'register' ? 500 : 12450
-            };
-
-            try {
-                localStorage.setItem('oyun_arena_user', JSON.stringify(currentUser));
-            } catch (err) {}
-
-            updateHeaderProfile();
-            closeAuthModal();
-            showToast(`Hoş geldin, ${currentUser.username}!`);
-        }
-
-        function checkSavedUser() {
-            try {
-                const raw = localStorage.getItem('oyun_arena_user');
-                if (raw) {
-                    currentUser = JSON.parse(raw);
-                    updateHeaderProfile();
+            // Case A: Barcode not found in stock database
+            if (!foundBarcodeObj) {
+                showToast(`Barkod [${barcode}] stok veritabanında bulunamadı!`, 'error');
+                if (input) {
+                    input.value = '';
+                    input.focus();
                 }
-            } catch (err) {}
+                return;
+            }
+
+            // Case B: Barcode already sold
+            if (foundBarcodeObj.status === 'SATILDI') {
+                showToast(`Barkod [${barcode}] daha önce ${foundBarcodeObj.farmerName || 'başka bir çiftçiye'} satılmış!`, 'error');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+                return;
+            }
+
+            // Case C: Barcode already in current temporary cart
+            const inCart = state.cart.some(item => item.barcode === barcode);
+            if (inCart) {
+                showToast(`Barkod [${barcode}] zaten sepete eklenmiş!`, 'warning');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+                return;
+            }
+
+            // Success: Add to cart
+            state.cart.push({
+                barcode: foundBarcodeObj.code,
+                productName: foundProduct.name,
+                productId: foundProduct.id
+            });
+
+            saveState();
+            showToast(`[${foundProduct.name}] barkodu sepete eklendi.`, 'success');
+            
+            // Auto-clear & keep focus for continuous rapid scanning
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            renderCart();
         }
 
-        function updateHeaderProfile() {
-            const container = document.getElementById('authHeaderContainer');
-            if (!currentUser) return;
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const farmerLabel = document.getElementById('current-cart-farmer-label');
+            const completeBtn = document.getElementById('btn-complete-sale');
+            const totalCountEl = document.getElementById('cart-total-count');
 
-            const initial = currentUser.username.charAt(0).toUpperCase();
-            container.innerHTML = `
-                <div class="flex items-center gap-3 bg-arena-surface/90 border border-arena-cyan/40 pl-2 pr-3.5 py-1.5 rounded-2xl">
-                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-arena-cyan to-arena-purple text-arena-dark font-display font-black text-sm flex items-center justify-center">
-                        ${initial}
+            if (!container) return;
+
+            if (!state.selectedFarmer) {
+                if (farmerLabel) farmerLabel.innerHTML = `Seçili Çiftçi: <span class="font-semibold text-slate-400">Henüz Seçilmedi</span>`;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12">
+                        <i data-lucide="user-plus" class="w-12 h-12 mb-2 text-slate-300"></i>
+                        <p class="text-xs font-semibold">Lütfen sol taraftan bir çiftçi seçin veya yazın.</p>
                     </div>
-                    <div class="hidden sm:block text-left">
-                        <div class="text-xs font-bold text-white leading-tight">${currentUser.username}</div>
-                        <div class="text-[10px] font-semibold text-arena-cyan">Sv. ${currentUser.level} • ${currentUser.points} AP</div>
-                    </div>
-                    <button onclick="logoutUser()" title="Çıkış Yap" class="ml-1 text-slate-400 hover:text-rose-400 text-xs font-bold cursor-pointer">
-                        Çıkış
-                    </button>
-                </div>
-            `;
-        }
-
-        function logoutUser() {
-            currentUser = null;
-            try {
-                localStorage.removeItem('oyun_arena_user');
-            } catch (err) {}
-            location.reload();
-        }
-
-        // =====================================================================
-        // HERO ARKA PLAN PARÇACIK ANİMASYONU & CANLI SAYAÇLAR
-        // =====================================================================
-        function initHeroParticles() {
-            const canvas = document.getElementById('heroParticles');
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-
-            const resize = () => {
-                canvas.width = canvas.offsetWidth;
-                canvas.height = canvas.offsetHeight;
-            };
-            resize();
-            window.addEventListener('resize', resize);
-
-            for (let i = 0; i < 45; i++) {
-                particles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    vx: (Math.random() - 0.5) * 0.6,
-                    vy: (Math.random() - 0.5) * 0.6,
-                    size: Math.random() * 2.5 + 1,
-                    color: i % 2 === 0 ? '#00f3ff' : '#9d4edd'
-                });
+                `;
+                if (completeBtn) completeBtn.disabled = true;
+                if (totalCountEl) totalCountEl.innerText = '0 Adet';
+                return;
             }
 
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
+            if (farmerLabel) farmerLabel.innerHTML = `Seçili Çiftçi: <span class="font-bold text-emerald-700">${state.selectedFarmer}</span>`;
 
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400 py-12">
+                        <i data-lucide="shopping-cart" class="w-12 h-12 mb-2 text-slate-300"></i>
+                        <p class="text-xs font-semibold">Sepetiniz boş. Barkod okutmaya başlayın.</p>
+                    </div>
+                `;
+                if (completeBtn) completeBtn.disabled = true;
+                if (totalCountEl) totalCountEl.innerText = '0 Adet';
+                return;
+            }
 
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color;
-                    ctx.fill();
+            if (completeBtn) completeBtn.disabled = false;
+            if (totalCountEl) totalCountEl.innerText = `${state.cart.length} Adet`;
 
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const p2 = particles[j];
-                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (dist < 120) {
-                            ctx.beginPath();
-                            ctx.strokeStyle = `rgba(0, 243, 255, ${(1 - dist / 120) * 0.15})`;
-                            ctx.lineWidth = 1;
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(p2.x, p2.y);
-                            ctx.stroke();
-                        }
+            // Group cart items by product name
+            const grouped = {};
+            state.cart.forEach(item => {
+                if (!grouped[item.productName]) grouped[item.productName] = [];
+                grouped[item.productName].push(item.barcode);
+            });
+
+            let html = '<div class="space-y-4">';
+            Object.keys(grouped).forEach(prodName => {
+                const barcodes = grouped[prodName];
+                html += `
+                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-200/60 pb-2">
+                            <span class="font-bold text-xs text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="package" class="w-4 h-4 text-emerald-600"></i>
+                                ${prodName}
+                            </span>
+                            <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                                ${barcodes.length} Adet
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            ${barcodes.map(code => `
+                                <div class="bg-white px-2.5 py-1.5 border border-slate-200 rounded-lg flex items-center justify-between font-mono text-xs text-slate-700">
+                                    <span>${code}</span>
+                                    <button type="button" onclick="removeFromCart('${code}')" class="text-slate-400 hover:text-red-500 transition-colors p-0.5">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function removeFromCart(barcode) {
+            state.cart = state.cart.filter(i => i.barcode !== barcode);
+            saveState();
+            renderCart();
+            showToast('Ürün sepetten çıkarıldı.', 'info');
+        }
+
+        function clearCurrentCart() {
+            state.cart = [];
+            saveState();
+            renderCart();
+            showToast('Sepet temizlendi.', 'info');
+        }
+
+        function completeSale() {
+            if (!state.selectedFarmer) return;
+            if (state.cart.length === 0) return;
+
+            const saleDate = new Date().toISOString();
+
+            // Mark barcodes as SATILDI
+            state.cart.forEach(item => {
+                for (const prod of state.stocks) {
+                    const bObj = prod.barcodes.find(b => b.code === item.barcode);
+                    if (bObj) {
+                        bObj.status = 'SATILDI';
+                        bObj.farmerName = state.selectedFarmer;
+                        bObj.date = saleDate;
+                        break;
                     }
                 }
-                requestAnimationFrame(animate);
-            }
-            animate();
+            });
+
+            // Add transaction to Sales History
+            state.sales.unshift({
+                id: 'sale_' + Date.now(),
+                farmerName: state.selectedFarmer,
+                date: saleDate,
+                items: [...state.cart]
+            });
+
+            // Reset cart
+            const soldCount = state.cart.length;
+            state.cart = [];
+
+            saveState();
+            renderAll();
+            showToast(`Satış tamamlandı! ${soldCount} adet ürün düşüldü.`, 'success');
         }
 
-        function startLiveCounters() {
-            // Çevrimiçi oyuncu sayacı simülasyonu
-            let basePlayers = 14892;
-            setInterval(() => {
-                basePlayers += Math.floor(Math.random() * 11) - 5;
-                document.getElementById('livePlayerCount').textContent = basePlayers.toLocaleString('tr-TR');
-            }, 3500);
+        /* ==========================================================================
+           6. TAB 2: STOK & GTS BARKOD YÖNETİMİ
+           ========================================================================== */
+        function setStockStatusFilter(status) {
+            state.stockStatusFilter = status;
+            ['ALL', 'STOKTA', 'SATILDI'].forEach(st => {
+                const btn = document.getElementById(`stock-filter-${st.toLowerCase()}`);
+                if (btn) {
+                    if (st === status) {
+                        btn.className = 'stock-status-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-slate-800 shadow-sm transition-all';
+                    } else {
+                        btn.className = 'stock-status-btn px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 transition-all';
+                    }
+                }
+            });
+            renderStockCards();
+        }
 
-            // Turnuva geri sayım sayacı
-            let totalSeconds = 2 * 86400 + 14 * 3600 + 38 * 60 + 45;
-            setInterval(() => {
-                if (totalSeconds > 0) totalSeconds--;
-                const d = Math.floor(totalSeconds / 86400);
-                const h = Math.floor((totalSeconds % 86400) / 3600);
-                const m = Math.floor((totalSeconds % 3600) / 60);
-                const s = totalSeconds % 60;
+        function handleAddStock(e) {
+            e.preventDefault();
 
-                document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
-                document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
-                document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
-                document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
-            }, 1000);
+            try {
+                const prodNameInput = document.getElementById('stock-product-name');
+                const textarea = document.getElementById('stock-barcodes-textarea');
+
+                if (!prodNameInput || !textarea) return;
+
+                const prodName = toTrUppercase(prodNameInput.value.trim());
+                const rawText = textarea.value.trim();
+
+                if (!prodName) {
+                    showToast('Lütfen ürün / gübre adını girin!', 'warning');
+                    return;
+                }
+
+                if (!rawText) {
+                    showToast('Lütfen en az bir adet GTS barkodu girin!', 'warning');
+                    return;
+                }
+
+                // Extract barcodes using split regex
+                const inputBarcodes = rawText
+                    .split(/[\n,\r\s]+/)
+                    .map(b => toTrUppercase(b.trim()))
+                    .filter(b => b.length > 0);
+
+                if (inputBarcodes.length === 0) {
+                    showToast('Geçerli bir barkod metni bulunamadı!', 'warning');
+                    return;
+                }
+
+                // Find or Create Product Group
+                let product = state.stocks.find(p => p.name === prodName);
+                if (!product) {
+                    product = {
+                        id: 'prod_' + Date.now(),
+                        name: prodName,
+                        capacity: MAX_PRODUCT_CAPACITY,
+                        barcodes: []
+                    };
+                    state.stocks.push(product);
+                }
+
+                // Capacity Guard
+                if (product.barcodes.length >= MAX_PRODUCT_CAPACITY) {
+                    showToast(`[${prodName}] için maks kapasite (${MAX_PRODUCT_CAPACITY} adet) dolmuştur!`, 'error');
+                    return;
+                }
+
+                // Existing codes set for deduplication
+                const existingAllCodes = new Set();
+                state.stocks.forEach(p => p.barcodes.forEach(b => existingAllCodes.add(b.code)));
+
+                let addedCount = 0;
+                let duplicateCount = 0;
+
+                for (const code of inputBarcodes) {
+                    if (product.barcodes.length >= MAX_PRODUCT_CAPACITY) {
+                        showToast(`Ürün ${MAX_PRODUCT_CAPACITY} adet kapasite sınırına ulaştı. Kalan barkodlar atlandı.`, 'warning');
+                        break;
+                    }
+
+                    if (existingAllCodes.has(code)) {
+                        duplicateCount++;
+                    } else {
+                        product.barcodes.push({
+                            code: code,
+                            status: 'STOKTA',
+                            farmerName: null,
+                            date: null
+                        });
+                        existingAllCodes.add(code);
+                        addedCount++;
+                    }
+                }
+
+                saveState();
+                renderAll();
+
+                textarea.value = '';
+                
+                if (addedCount > 0) {
+                    showToast(`${addedCount} adet yeni barkod [${prodName}] stoklarına eklendi.${duplicateCount > 0 ? ` (${duplicateCount} mükerrer atlandı)` : ''}`, 'success');
+                } else if (duplicateCount > 0) {
+                    showToast(`Girilen tüm barkodlar (${duplicateCount} adet) sistemde zaten kayıtlı!`, 'warning');
+                }
+            } catch (err) {
+                console.error('Stok ekleme hatası:', err);
+                showToast('Stok eklenirken bir hata oluştu: ' + err.message, 'error');
+            }
+        }
+
+        function renderStockCards() {
+            const container = document.getElementById('stock-cards-grid');
+            if (!container) return;
+
+            const searchInput = document.getElementById('stock-search-input');
+            const searchVal = toTrUppercase(searchInput ? searchInput.value.trim() : '');
+
+            if (state.stocks.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+                        <i data-lucide="boxes" class="w-12 h-12 mx-auto mb-2 text-slate-300"></i>
+                        <p class="text-sm font-semibold">Sistemde kayıtlı ürün veya stok bulunmamaktadır.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+
+            state.stocks.forEach(product => {
+                const matchesProdName = product.name.includes(searchVal);
+                
+                // Filter barcodes based on search and status filter
+                let matchingBarcodes = product.barcodes.filter(b => {
+                    const matchesSearch = searchVal ? (matchesProdName || b.code.includes(searchVal)) : true;
+                    const matchesStatus = state.stockStatusFilter === 'ALL' || b.status === state.stockStatusFilter;
+                    return matchesSearch && matchesStatus;
+                });
+
+                if (searchVal && !matchesProdName && matchingBarcodes.length === 0) {
+                    return;
+                }
+
+                const total = product.barcodes.length;
+                const sold = product.barcodes.filter(b => b.status === 'SATILDI').length;
+                const available = total - sold;
+                const fillPercent = Math.round((total / MAX_PRODUCT_CAPACITY) * 100);
+
+                html += `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden transition-all">
+                        <div class="p-5 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 border-b border-slate-100">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-base text-slate-900">${product.name}</h3>
+                                    <span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">Max ${MAX_PRODUCT_CAPACITY}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">
+                                    Toplam: <span class="font-bold text-slate-800">${total}</span> | 
+                                    Kalan Stok: <span class="font-bold text-emerald-600">${available}</span> | 
+                                    Satılan: <span class="font-bold text-rose-600">${sold}</span>
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-3 w-full sm:w-auto">
+                                <div class="w-32 bg-slate-200 rounded-full h-2.5 overflow-hidden hidden md:block">
+                                    <div class="bg-emerald-600 h-2.5 rounded-full" style="width: ${fillPercent}%"></div>
+                                </div>
+                                <button type="button" onclick="deleteProductGroup('${product.id}')" class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 rounded-lg flex items-center gap-1 transition-all">
+                                    <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+                                    Grubu Sil
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-5 max-h-60 overflow-y-auto">
+                            ${matchingBarcodes.length === 0 ? `
+                                <p class="text-xs text-slate-400 italic">Bu kriterlere uygun barkod bulunmamaktadır.</p>
+                            ` : `
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                                    ${matchingBarcodes.map(b => `
+                                        <div class="p-2 rounded-xl border ${b.status === 'SATILDI' ? 'bg-rose-50/50 border-rose-200 text-rose-900' : 'bg-emerald-50/50 border-emerald-200 text-emerald-900'} flex items-center justify-between text-xs">
+                                            <div class="overflow-hidden pr-2">
+                                                <p class="font-mono font-bold tracking-tight text-[11px]">${b.code}</p>
+                                                <p class="text-[10px] ${b.status === 'SATILDI' ? 'text-rose-600 font-medium' : 'text-emerald-600 font-medium'} truncate">
+                                                    ${b.status === 'SATILDI' ? `SATILDI - ${b.farmerName || 'Çiftçi'}` : 'STOKTA (Aktif)'}
+                                                </p>
+                                            </div>
+                                            <button type="button" onclick="deleteSingleBarcode('${product.id}', '${b.code}')" class="text-slate-400 hover:text-red-600 p-1 shrink-0">
+                                                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function deleteSingleBarcode(productId, barcodeCode) {
+            const prod = state.stocks.find(p => p.id === productId);
+            if (!prod) return;
+
+            prod.barcodes = prod.barcodes.filter(b => b.code !== barcodeCode);
+            saveState();
+            renderAll();
+            showToast(`[${barcodeCode}] barkodu silindi.`, 'info');
+        }
+
+        function deleteProductGroup(productId) {
+            const prod = state.stocks.find(p => p.id === productId);
+            if (!prod) return;
+
+            if (confirm(`[${prod.name}] ürün grubunu ve tüm barkodlarını silmek istediğinize emin misiniz?`)) {
+                state.stocks = state.stocks.filter(p => p.id !== productId);
+                saveState();
+                renderAll();
+                showToast(`[${prod.name}] grubu tamamen silindi.`, 'info');
+            }
+        }
+
+        function copyAllAvailableBarcodes() {
+            let grouped = {};
+            let totalAvailableCount = 0;
+
+            // Sadece 'STOKTA' durumunda olan (satılmamış) ürünleri filtrele ve grupla
+            state.stocks.forEach(p => {
+                p.barcodes.forEach(b => {
+                    if (b.status === 'STOKTA') {
+                        if (!grouped[p.name]) grouped[p.name] = [];
+                        grouped[p.name].push(b.code);
+                        totalAvailableCount++;
+                    }
+                });
+            });
+
+            if (totalAvailableCount === 0) {
+                showToast('Depoda kopyalanacak STOKTA (satılmamış) durumunda barkod yok!', 'warning');
+                return;
+            }
+
+            // Şablon formatında metin oluşturma
+            let lines = [];
+            lines.push(`📋 DEPO MEVCUT STOK BARKOD LİSTESİ (${new Date().toLocaleDateString('tr-TR')})`);
+            lines.push(`───────────────────────────────`);
+
+            Object.keys(grouped).forEach(prodName => {
+                const codes = grouped[prodName];
+                lines.push(`📦 ${prodName} (${codes.length} Adet)`);
+                codes.forEach(code => {
+                    lines.push(`🔑 ${code}`);
+                });
+                lines.push(''); // Gruplar arası boşluk
+            });
+
+            lines.push(`Toplam Kullanılabilir Stok: ${totalAvailableCount} Adet Barkod`);
+
+            const textToCopy = lines.join('\n').trim();
+            copyTextToClipboard(textToCopy);
+            showToast(`${totalAvailableCount} adet satılmamış stok barkodu ürün isimleriyle birlikte kopyalandı!`, 'success');
+        }
+
+        function exportStockToCSV() {
+            let csvLines = ['Ürün Adı,GTS Barkod No,Durum,Çiftçi Adı,İşlem Tarihi'];
+
+            state.stocks.forEach(prod => {
+                prod.barcodes.forEach(b => {
+                    const farmer = b.farmerName ? `"${b.farmerName}"` : '';
+                    const dateStr = b.date ? new Date(b.date).toLocaleString('tr-TR') : '';
+                    csvLines.push(`"${prod.name}","${b.code}",${b.status},${farmer},"${dateStr}"`);
+                });
+            });
+
+            if (csvLines.length === 1) {
+                showToast('İndirilecek stok verisi bulunmuyor!', 'warning');
+                return;
+            }
+
+            const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + csvLines.join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `GTS_Stok_Raporu_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Stok raporu CSV/Excel formatında indirildi.', 'success');
+        }
+
+        /* ==========================================================================
+           7. TAB 3: GTS ÇİFTÇİ SATIŞ GEÇMİŞİ & GÜNLÜK FATURA RAPORU
+           ========================================================================== */
+        function setHistoryFilter(filter) {
+            state.historyFilter = filter;
+            
+            ['all', 'today', 'week'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn?.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+                    btn?.classList.remove('text-slate-500');
+                } else {
+                    btn?.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+                    btn?.classList.add('text-slate-500');
+                }
+            });
+
+            renderSalesHistory();
+        }
+
+        function renderSalesHistory() {
+            const container = document.getElementById('history-sales-list');
+            if (!container) return;
+
+            const farmerSearchInput = document.getElementById('history-farmer-search');
+            const farmerSearch = toTrUppercase(farmerSearchInput ? farmerSearchInput.value.trim() : '');
+
+            const now = new Date();
+            const todayStr = now.toISOString().split('T')[0];
+            
+            const filteredSales = state.sales.filter(sale => {
+                const saleDateObj = new Date(sale.date);
+                const saleDateStr = saleDateObj.toISOString().split('T')[0];
+
+                // Date filter
+                let dateMatch = true;
+                if (state.historyFilter === 'today') {
+                    dateMatch = (saleDateStr === todayStr);
+                } else if (state.historyFilter === 'week') {
+                    const diffTime = Math.abs(now - saleDateObj);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    dateMatch = (diffDays <= 7);
+                }
+
+                // Farmer search filter
+                const farmerMatch = farmerSearch ? sale.farmerName.includes(farmerSearch) : true;
+
+                return dateMatch && farmerMatch;
+            });
+
+            if (filteredSales.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-2xl border border-slate-200 text-center text-slate-400">
+                        <i data-lucide="file-x-2" class="w-12 h-12 mx-auto mb-2 text-slate-300"></i>
+                        <p class="text-sm font-semibold">Seçilen filtre kriterlerine uygun satış kaydı bulunamadı.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            let html = '';
+
+            filteredSales.forEach(sale => {
+                const formattedDate = new Date(sale.date).toLocaleString('tr-TR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+
+                const grouped = {};
+                sale.items.forEach(item => {
+                    if (!grouped[item.productName]) grouped[item.productName] = [];
+                    grouped[item.productName].push(item.barcode);
+                });
+
+                html += `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2 bg-emerald-100 text-emerald-800 rounded-xl font-bold text-sm">
+                                    👨‍🌾
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900">${sale.farmerName}</h3>
+                                    <p class="text-xs text-slate-400">${formattedDate}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="copySingleSaleRecord('${sale.id}')" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    Geçmişi Kopyala
+                                </button>
+                                <button type="button" onclick="cancelAndDeleteSale('${sale.id}')" class="px-3 py-1.5 text-xs font-semibold bg-red-50 text-red-600 hover:bg-red-100 rounded-lg flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    Satışı Komple İptal Et
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            ${Object.keys(grouped).map(prodName => {
+                                const codes = grouped[prodName];
+                                return `
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-xs">
+                                        <div class="flex justify-between items-center mb-1.5 font-bold text-slate-800">
+                                            <span>📦 ${prodName}</span>
+                                            <span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full text-[10px]">${codes.length} Adet</span>
+                                        </div>
+                                        <div class="flex flex-wrap gap-1.5">
+                                            ${codes.map(c => `
+                                                <span class="bg-white border border-slate-200 px-2 py-1 rounded font-mono text-[11px] text-slate-700">🔑 ${c}</span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="text-right text-xs font-bold text-slate-700 pt-1">
+                            Toplam: ${sale.items.length} Adet Ürün / Barkod
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function cancelAndDeleteSale(saleId) {
+            const sale = state.sales.find(s => s.id === saleId);
+            if (!sale) return;
+
+            if (confirm(`[${sale.farmerName}] isimli çiftçiye ait satışı iptal etmek istediğinize emin misiniz?\nBu işlem sonucunda satıştaki tüm barkodlar tekrar YEŞİL / STOKTA durumuna dönecektir.`)) {
+                // Restore barcodes to STOKTA
+                sale.items.forEach(item => {
+                    for (const prod of state.stocks) {
+                        const bObj = prod.barcodes.find(b => b.code === item.barcode);
+                        if (bObj) {
+                            bObj.status = 'STOKTA';
+                            bObj.farmerName = null;
+                            bObj.date = null;
+                            break;
+                        }
+                    }
+                });
+
+                // Remove sale record
+                state.sales = state.sales.filter(s => s.id !== saleId);
+
+                saveState();
+                renderAll();
+                showToast('Satış başarıyla iptal edildi, barkodlar stoklara geri döküldü.', 'success');
+            }
+        }
+
+        /* ==========================================================================
+           8. PANOYA KOPYALAMA İŞLEVLERİ & ŞABLON FORMATI
+           ========================================================================== */
+        function generateTemplateText(farmerName, items) {
+            const grouped = {};
+            items.forEach(item => {
+                if (!grouped[item.productName]) grouped[item.productName] = [];
+                grouped[item.productName].push(item.barcode);
+            });
+
+            let lines = [];
+            lines.push(`👨‍🌾 ÇİFTÇİ: ${farmerName}`);
+
+            Object.keys(grouped).forEach(prodName => {
+                const barcodes = grouped[prodName];
+                lines.push(`📦 ${prodName} (${barcodes.length} Adet)`);
+                barcodes.forEach(code => {
+                    lines.push(`🔑 ${code}`);
+                });
+            });
+
+            lines.push(`Toplam: ${items.length} Adet Ürün / Barkod`);
+
+            return lines.join('\n');
+        }
+
+        function copyCartToClipboard() {
+            if (!state.selectedFarmer) {
+                showToast('Kopyalanacak seçili bir çiftçi yok!', 'warning');
+                return;
+            }
+
+            if (state.cart.length === 0) {
+                showToast('Sepette kopyalanacak ürün bulunmuyor!', 'warning');
+                return;
+            }
+
+            const textToCopy = generateTemplateText(state.selectedFarmer, state.cart);
+            copyTextToClipboard(textToCopy);
+            showToast('Sepet bilgileri şablona uygun kopyalandı!', 'success');
+        }
+
+        function copySingleSaleRecord(saleId) {
+            const sale = state.sales.find(s => s.id === saleId);
+            if (!sale) return;
+
+            const textToCopy = generateTemplateText(sale.farmerName, sale.items);
+            copyTextToClipboard(textToCopy);
+            showToast(`[${sale.farmerName}] satış geçmişi kopyalandı!`, 'success');
+        }
+
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Kopyalama hatası:', err);
+            }
+            
+            document.body.removeChild(textarea);
         }
     </script>
 </body>
